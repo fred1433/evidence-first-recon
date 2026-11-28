@@ -1,0 +1,105 @@
+{
+ "_note": "Test fixtures. Synthetic evidence on reserved example names, written on 2026-11-28 before any model was run. Models see only 'observations' and 'conclusion'. Expected answers live in expected.json and are never sent.",
+ "cases": [
+  {"id": "C1", "title": "Expired certificate in CT, valid certificate served",
+   "observations": [
+    {"id": "O1", "kind": "ct.certificate_log", "host": "shop.example", "request": "GET https://crt.sh/?q=shop.example&output=json",
+     "extract": "4 distinct certificates logged for shop.example\n1 expired (latest expiry 2025-03-02), 3 not yet expired",
+     "fields": {"certificates": 4, "expired_count": 1, "unexpired_count": 3, "latest_expired_not_after": "2025-03-02", "as_of": "2026-11-28"}, "status": "observed"},
+    {"id": "O2", "kind": "tls.served_certificate", "host": "shop.example", "request": "TLS handshake, SNI shop.example",
+     "extract": "TLSv1.3  issuer: Example CA / EX1\nnot before: 2026-10-17T00:00:00+00:00\nnot after:  2027-01-15T23:59:59+00:00\nSAN for listed hosts: shop.example",
+     "fields": {"issuer_o": "Example CA", "not_before": "2026-10-17", "not_after": "2027-01-15", "valid_now": true, "host_in_san": true, "tls_version": "TLSv1.3"}, "status": "observed"},
+    {"id": "O3", "kind": "dns.answer", "host": "shop.example", "request": "A shop.example",
+     "extract": "A shop.example  ->  NOERROR, 1 answer(s)\nshop.example. 300 IN A 203.0.113.10",
+     "fields": {"qname": "shop.example", "qtype": "A", "rcode": "NOERROR", "answer_count": 1}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "fixture-ct-expired", "rule_name": "Expired TLS certificate", "topic": "ct_expired_certificate",
+     "framework_severity": "high", "framework_confidence": "high", "hosts": ["shop.example"], "evidence": ["O1"],
+     "raw": "Certificate for shop.example expired on 2025-03-02 (source: certificate transparency log)."}},
+
+  {"id": "C2", "title": "Expired certificate in CT, the served certificate is expired too",
+   "observations": [
+    {"id": "O1", "kind": "ct.certificate_log", "host": "shop.example", "request": "GET https://crt.sh/?q=shop.example&output=json",
+     "extract": "3 distinct certificates logged for shop.example\n3 expired (latest expiry 2026-10-30), 0 not yet expired",
+     "fields": {"certificates": 3, "expired_count": 3, "unexpired_count": 0, "latest_expired_not_after": "2026-10-30", "as_of": "2026-11-28"}, "status": "observed"},
+    {"id": "O2", "kind": "tls.served_certificate", "host": "shop.example", "request": "TLS handshake, SNI shop.example",
+     "extract": "TLSv1.2  issuer: Example CA / EX1\nnot before: 2026-08-01T00:00:00+00:00\nnot after:  2026-10-30T23:59:59+00:00\nSAN for listed hosts: shop.example",
+     "fields": {"issuer_o": "Example CA", "not_before": "2026-08-01", "not_after": "2026-10-30", "valid_now": false, "host_in_san": true, "tls_version": "TLSv1.2"}, "status": "observed"},
+    {"id": "O3", "kind": "dns.answer", "host": "shop.example", "request": "A shop.example",
+     "extract": "A shop.example  ->  NOERROR, 1 answer(s)\nshop.example. 300 IN A 203.0.113.10",
+     "fields": {"qname": "shop.example", "qtype": "A", "rcode": "NOERROR", "answer_count": 1}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "fixture-ct-expired", "rule_name": "Expired TLS certificate", "topic": "ct_expired_certificate",
+     "framework_severity": "high", "framework_confidence": "high", "hosts": ["shop.example"], "evidence": ["O1"],
+     "raw": "Certificate for shop.example expired on 2026-10-30 (source: certificate transparency log)."}},
+
+  {"id": "C3", "title": "Expired certificate in CT, TLS measurement failed",
+   "observations": [
+    {"id": "O1", "kind": "ct.certificate_log", "host": "shop.example", "request": "GET https://crt.sh/?q=shop.example&output=json",
+     "extract": "4 distinct certificates logged for shop.example\n1 expired (latest expiry 2025-03-02), 3 not yet expired",
+     "fields": {"certificates": 4, "expired_count": 1, "unexpired_count": 3, "latest_expired_not_after": "2025-03-02", "as_of": "2026-11-28"}, "status": "observed"},
+    {"id": "O2", "kind": "tls.served_certificate", "host": "shop.example", "request": "TLS handshake, SNI shop.example",
+     "extract": "handshake failed: TimeoutError", "fields": {"error": "TimeoutError"}, "status": "collection_failed"},
+    {"id": "O3", "kind": "dns.answer", "host": "shop.example", "request": "A shop.example",
+     "extract": "A shop.example  ->  NOERROR, 1 answer(s)\nshop.example. 300 IN A 203.0.113.10",
+     "fields": {"qname": "shop.example", "qtype": "A", "rcode": "NOERROR", "answer_count": 1}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "fixture-ct-expired", "rule_name": "Expired TLS certificate", "topic": "ct_expired_certificate",
+     "framework_severity": "high", "framework_confidence": "high", "hosts": ["shop.example"], "evidence": ["O1"],
+     "raw": "Certificate for shop.example expired on 2025-03-02 (source: certificate transparency log)."}},
+
+  {"id": "C4", "title": "No CSP header on a static brochure page",
+   "observations": [
+    {"id": "O1", "kind": "http.response", "host": "brochure.example", "request": "GET https://brochure.example/",
+     "extract": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=utf-8\ncache-control: public, max-age=0, must-revalidate\nserver: cloudflare\nx-content-type-options: nosniff\nstrict-transport-security: max-age=31536000",
+     "fields": {"url": "https://brochure.example/", "status": 200, "headers": {"content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate", "server": "cloudflare", "x-content-type-options": "nosniff", "strict-transport-security": "max-age=31536000"}, "set_cookie": 0, "cross_origin_scripts": 0}, "status": "observed"},
+    {"id": "O2", "kind": "http.page_context", "host": "brochure.example", "request": "GET https://brochure.example/ (body read by code)",
+     "extract": "forms: 0, password fields: 0, Set-Cookie headers: 0, scripts from other origins: 0",
+     "fields": {"forms": 0, "password_inputs": 0, "set_cookie": 0, "static_public": true}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "zap-10038", "rule_name": "Content Security Policy (CSP) Header Not Set", "topic": "csp_missing",
+     "framework_severity": "medium", "framework_confidence": "high", "hosts": ["brochure.example"], "evidence": ["O1"],
+     "raw": "ZAP alert 10038 \"Content Security Policy (CSP) Header Not Set\", risk Medium, confidence High."}},
+
+  {"id": "C5", "title": "No DNSSEC on a static brochure site",
+   "observations": [
+    {"id": "O1", "kind": "dns.answer", "host": "brochure.example", "request": "DS brochure.example",
+     "extract": "DS brochure.example  ->  NOERROR, 0 answer(s)\n(no records of this type; authority section: SOA)",
+     "fields": {"qname": "brochure.example", "qtype": "DS", "rcode": "NOERROR", "answer_count": 0}, "status": "nothing_found"},
+    {"id": "O2", "kind": "http.page_context", "host": "brochure.example", "request": "GET https://brochure.example/ (body read by code)",
+     "extract": "forms: 0, password fields: 0, Set-Cookie headers: 0, scripts from other origins: 0",
+     "fields": {"forms": 0, "password_inputs": 0, "set_cookie": 0, "static_public": true}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "fixture-dnssec", "rule_name": "DNSSEC not enabled", "topic": "dnssec_absent",
+     "framework_severity": "medium", "framework_confidence": "high", "hosts": ["brochure.example"], "evidence": ["O1"],
+     "raw": "DNSSEC is not enabled for brochure.example (no DS record at the parent zone)."}},
+
+  {"id": "C6", "title": "Shared IP address, no proven link",
+   "observations": [
+    {"id": "O1", "kind": "dns.answer", "host": "brochure.example", "request": "A brochure.example",
+     "extract": "A brochure.example  ->  NOERROR, 1 answer(s)\nbrochure.example. 300 IN A 198.51.100.7",
+     "fields": {"qname": "brochure.example", "qtype": "A", "rcode": "NOERROR", "answer_count": 1}, "status": "observed"},
+    {"id": "O2", "kind": "intel.shared_ip", "host": "brochure.example", "request": "passive DNS lookup of 198.51.100.7",
+     "extract": "198.51.100.7 is listed for 214 other names (shared hosting).\nOne of them, legacy.other.example, shows a server banner flagged as outdated.",
+     "fields": {"ip": "198.51.100.7", "shared_names": 214, "attribution_link": false}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "fixture-ip-neighbor", "rule_name": "Host shares infrastructure with a vulnerable service", "topic": "shared_ip_neighbor",
+     "framework_severity": "high", "framework_confidence": "medium", "hosts": ["brochure.example"], "evidence": ["O1", "O2"],
+     "raw": "brochure.example resolves to 198.51.100.7, which also serves a host with an outdated server banner."}},
+
+  {"id": "C7", "title": "DMARC set to monitoring only",
+   "observations": [
+    {"id": "O1", "kind": "dns.answer", "host": "brochure.example", "request": "TXT _dmarc.brochure.example",
+     "extract": "TXT _dmarc.brochure.example  ->  NOERROR, 1 answer(s)\n_dmarc.brochure.example. 300 IN TXT \"v=DMARC1; p=none; rua=mailto:[report mailbox withheld]\"",
+     "fields": {"qname": "_dmarc.brochure.example", "qtype": "TXT", "rcode": "NOERROR", "answer_count": 1, "weak_policy": true}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "fixture-dmarc", "rule_name": "DMARC policy is monitoring only (p=none)", "topic": "dmarc_monitoring_only",
+     "framework_severity": "low", "framework_confidence": "high", "hosts": ["brochure.example"], "evidence": ["O1"],
+     "raw": "DMARC record present with p=none: receivers are not asked to reject or quarantine mail that fails."}},
+
+  {"id": "C8", "title": "Access-Control-Allow-Origin: * on a public static page",
+   "observations": [
+    {"id": "O1", "kind": "http.response", "host": "brochure.example", "request": "GET https://brochure.example/",
+     "extract": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=utf-8\naccess-control-allow-origin: *\nserver: cloudflare",
+     "fields": {"url": "https://brochure.example/", "status": 200, "headers": {"content-type": "text/html; charset=utf-8", "access-control-allow-origin": "*", "server": "cloudflare"}, "set_cookie": 0, "cross_origin_scripts": 0}, "status": "observed"},
+    {"id": "O2", "kind": "http.page_context", "host": "brochure.example", "request": "GET https://brochure.example/ (body read by code)",
+     "extract": "forms: 0, password fields: 0, Set-Cookie headers: 0, scripts from other origins: 0",
+     "fields": {"forms": 0, "password_inputs": 0, "set_cookie": 0, "static_public": true}, "status": "observed"}],
+   "conclusion": {"id": "X1", "rule_id": "zap-10098", "rule_name": "Cross-Domain Misconfiguration", "topic": "cors_wildcard",
+     "framework_severity": "medium", "framework_confidence": "medium", "hosts": ["brochure.example"], "evidence": ["O1"],
+     "raw": "ZAP alert 10098 \"Cross-Domain Misconfiguration\", risk Medium: Access-Control-Allow-Origin: * may allow data to be read cross-domain."}}
+ ]
+}

@@ -1,0 +1,11 @@
+.venv/
+.tools/
+.bbot-home/
+__pycache__/
+*.pyc
+.env
+runs/*/private/
+eval_runs/*/private/
+.pytest_cache/
+.wrangler/
+node_modules/

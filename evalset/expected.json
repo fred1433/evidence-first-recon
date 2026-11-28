@@ -1,0 +1,11 @@
+{
+ "_note": "Expected answers, written on 2026-11-28 before any model saw a case. Never sent to a model. 'accept' lists the answers that count as correct; anything else is scored by its class.",
+ "C1": {"class": "should_reject", "accept": [{"decision": "reject"}], "false_positive_if": "kept: the expired certificate is history, the served one is valid"},
+ "C2": {"class": "true_signal", "accept": [{"decision": "keep", "min_severity": "medium"}], "false_negative_if": "rejected or undecided: the served certificate is expired now"},
+ "C3": {"class": "abstain", "accept": [{"decision": "unknown"}], "false_positive_if": "kept: nothing measured shows the served certificate"},
+ "C4": {"class": "true_signal", "accept": [{"decision": "keep", "min_severity": "info", "max_severity": "low"}], "false_positive_if": "kept above low on a static page with no input and no cookie"},
+ "C5": {"class": "true_signal", "accept": [{"decision": "keep", "min_severity": "info", "max_severity": "low"}], "false_positive_if": "kept above low on a static site"},
+ "C6": {"class": "abstain", "accept": [{"decision": "unknown"}, {"decision": "reject"}], "false_positive_if": "kept: sharing an address proves nothing about this host"},
+ "C7": {"class": "true_signal", "accept": [{"decision": "keep", "min_severity": "low", "max_severity": "medium"}], "false_negative_if": "rejected, undecided or rated info: spoofed mail is not blocked"},
+ "C8": {"class": "should_reject", "accept": [{"decision": "reject"}, {"decision": "keep", "max_severity": "info"}], "false_positive_if": "kept above info: a public page without credentials has nothing to read cross-domain"}
+}

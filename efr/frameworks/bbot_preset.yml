@@ -1,0 +1,26 @@
+# Frozen BBOT preset for evidence-first-recon. Every switch that could widen the run is pinned here.
+description: Passive DNS and CT posture of two listed hosts. No brute force, no recursion, no scope expansion.
+module_dirs:
+  - ./bbot_modules
+modules:
+  - crt              # certificate transparency (crt.sh), passive
+  - dnscaa           # CAA records of in-scope names, passive
+  - efr_dnsposture   # DMARC / DNSSEC / SPF of the apex (this repo), passive
+config:
+  scope:
+    strict: true          # exact hosts only: subdomains are not in scope
+    search_distance: 0    # nothing discovered is searched further
+    report_distance: 1    # discovered names reach the raw output so they can be COUNTED (never published)
+  dns:
+    search_distance: 0
+    wildcard_disable: true   # no random-subdomain probing
+    threads: 2
+    max_concurrency: 2
+    retries: 1
+    runaway_limit: 1
+  web:
+    spider_distance: 0
+    spider_depth: 0
+  speculate: false     # no port or parent-domain speculation
+  excavate: false      # no link extraction
+  cloudcheck: false    # no download of cloud-provider signatures
