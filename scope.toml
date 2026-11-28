@@ -1,0 +1,3 @@
+# The only hosts the prototype may touch. Edit this list to assess your own domain:
+# apex first, then the other exact hosts. Nothing discovered during a run is ever added.
+hosts = ["theaipipe.com", "www.theaipipe.com"]

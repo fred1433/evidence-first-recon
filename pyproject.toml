@@ -1,0 +1,29 @@
+[project]
+name = "evidence-first-recon"
+version = "0.1.0"
+description = "Passive external assessment where the security framework and the OpenRouter model are chosen independently."
+requires-python = ">=3.11,<3.13"
+license = "AGPL-3.0-only"
+dependencies = [
+  "bbot==3.1.0",
+  "dnspython==2.9.2",
+  "httpx==0.29.0",
+  "cryptography==50.0.2",
+  "PyYAML==6.0.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+efr = "efr.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["efr", "efr.frameworks", "efr.frameworks.bbot_modules"]
+
+[tool.setuptools.package-data]
+"efr.frameworks" = ["bbot_preset.yml"]

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Evidence-First Recon</title>
+<meta name="description" content="A recorded passive assessment of theaipipe.com: two frameworks, two OpenRouter models, one sealed evidence packet, and a test that catches a model's false positive.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="https://theaipipe.com" aria-label="The AI Pipe">
+    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" fill="#15233B" rx="6"/><path d="M8 10 L8 20 Q8 24 12 24 L24 24" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <span>The AI Pipe</span>
+  </a>
+  <p class="recorded" id="recorded">Recorded run</p>
+</header>
+
+<main>
+<section class="register" id="comparator" aria-labelledby="h-compare">
+  <div class="docket">
+    <div class="docket-text">
+      <h1 id="h-compare">Change the model. Keep the evidence.</h1>
+      <p class="lede" id="lede">One passive collection on a domain we own, sealed into an evidence packet. Two security frameworks drew conclusions from it; two free OpenRouter models read exactly the same packet. The code, not the model, decides what counts as observed.</p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <figure class="seal" id="seal" aria-label="Evidence packet digest"></figure>
+  </div>
+
+  <div class="controls" role="group" aria-label="Comparison">
+    <div class="switch" role="tablist" aria-label="View">
+      <button role="tab" id="tab-models" aria-selected="true" data-view="models">Compare models</button>
+      <button role="tab" id="tab-frameworks" aria-selected="false" data-view="frameworks">Compare frameworks</button>
+    </div>
+    <div class="picker" id="picker"></div>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <div class="bench">
+    <div class="sheet" id="sheet" aria-live="polite"></div>
+    <aside class="rail" id="rail" aria-label="Observations in the packet">
+      <div class="rail-head">
+        <h2>Observations</h2>
+        <p id="rail-sub">Raw evidence, captured on the wire. Select a conclusion to see what it cites.</p>
+      </div>
+      <ol class="exhibits" id="exhibits"></ol>
+    </aside>
+  </div>
+
+  <details class="netlog" id="netlog">
+    <summary id="netlog-sum">Every outbound request</summary>
+    <div id="netlog-body"></div>
+  </details>
+</section>
+
+<section class="trial" id="false-positive" aria-labelledby="h-fp">
+  <div class="section-head">
+    <h2 id="h-fp">The test that catches a false positive</h2>
+    <p id="fp-lede">Eight fixed cases, written with their expected answers before either model ran, scored twice per model. The models never see the expected answers.</p>
+  </div>
+  <div class="cases" role="tablist" aria-label="Test cases" id="case-tabs"></div>
+  <div class="case" id="case"></div>
+  <div class="scores" id="scores"></div>
+</section>
+
+<section class="sources" id="frameworks" aria-labelledby="h-fw">
+  <div class="section-head">
+    <h2 id="h-fw">Frameworks, and how to reproduce it</h2>
+    <p>Two open-source frameworks run in this version. Two more were read and declared incompatible before execution; one name could not be matched to a repository.</p>
+  </div>
+  <div class="fw-grid" id="fw-run"></div>
+  <div class="fw-declared" id="fw-declared"></div>
+  <div class="repro" id="repro"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Built by Frederic de Lavenne de Choulot, The AI Pipe.</p>
+  <p><a href="https://cal.theaipipe.com">Book 15 minutes to talk it through</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

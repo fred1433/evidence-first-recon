@@ -1,0 +1,6772 @@
+{
+ "cases": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8"
+ ],
+ "models": [
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "baidu/ernie-5.5-flash-preview:free"
+ ],
+ "reps": 2,
+ "results": [
+  {
+   "case": "C1",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873612-f5YxAw6IqtLfDBXSSh2i",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:46:52+00:00",
+    "seconds": 5.5,
+    "usage": {
+     "prompt_tokens": 1184,
+     "completion_tokens": 340,
+     "total_tokens": 1524,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 251,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "d1e3928f69e0fff849098abc8d5e5bee6598a63c684f0daca98c0020a92bcfb6"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873612-f5YxAw6IqtLfDBXSSh2i",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:46:52+00:00",
+     "seconds": 5.5,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 340,
+      "total_tokens": 1524,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 251,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"reject\", \"severity\": \"none\", \"reasons\": [\"historical_only\", \"served_cert_valid\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"low\", \"note\": \"The expired certificate appears only in transparency logs; the currently served certificate is valid.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "historical_only",
+        "served_cert_valid"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The expired certificate appears only in transparency logs; the currently served certificate is valid.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The expired certificate exists only in the CT log; it is not the one served.",
+        "The certificate served now is valid until 2027-01-15."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C1",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873617-WXIA2rbnZwfL4mnnTRFc",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:46:57+00:00",
+    "seconds": 9.3,
+    "usage": {
+     "prompt_tokens": 1184,
+     "completion_tokens": 597,
+     "total_tokens": 1781,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 509,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "a4cd4d3211607e5ddf1314243a443f3df8d02b04fad2fab14b4b517d4daed874"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873612-f5YxAw6IqtLfDBXSSh2i",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:46:52+00:00",
+     "seconds": 5.5,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 340,
+      "total_tokens": 1524,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 251,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873617-WXIA2rbnZwfL4mnnTRFc",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:46:57+00:00",
+     "seconds": 9.3,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 597,
+      "total_tokens": 1781,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 509,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"reject\", \"severity\": \"none\", \"reasons\": [\"served_cert_valid\", \"historical_only\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"low\", \"note\": \"The served certificate is valid; the expired certificate appears only in transparency logs.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "served_cert_valid",
+        "historical_only"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The served certificate is valid; the expired certificate appears only in transparency logs.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The certificate served now is valid until 2027-01-15.",
+        "The expired certificate exists only in the CT log; it is not the one served."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C1",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873626-w7eXmtibUYrSg8gDMIUD",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:47:06+00:00",
+    "seconds": 3.5,
+    "usage": {
+     "prompt_tokens": 1101,
+     "completion_tokens": 261,
+     "total_tokens": 1362,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 198,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "39eeb58f7c1ed10969851f60d7f958f75dd0dc8037edcdecd0b2784dcd308054"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873626-w7eXmtibUYrSg8gDMIUD",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:06+00:00",
+     "seconds": 3.5,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 261,
+      "total_tokens": 1362,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 198,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"served_cert_valid\",\"historical_only\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The currently served certificate is valid, so the expired log entry is historical only.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "served_cert_valid",
+        "historical_only"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The currently served certificate is valid, so the expired log entry is historical only.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The certificate served now is valid until 2027-01-15.",
+        "The expired certificate exists only in the CT log; it is not the one served."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C1",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873630-4kbU8rRQ48djRzU1b6WJ",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:47:10+00:00",
+    "seconds": 2.9,
+    "usage": {
+     "prompt_tokens": 1101,
+     "completion_tokens": 274,
+     "total_tokens": 1375,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 212,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "1c8209a158c5f580e1835acb444239697f6a251e2c1775baa09feb6dfc289839"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873626-w7eXmtibUYrSg8gDMIUD",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:06+00:00",
+     "seconds": 3.5,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 261,
+      "total_tokens": 1362,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 198,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873630-4kbU8rRQ48djRzU1b6WJ",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:10+00:00",
+     "seconds": 2.9,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 274,
+      "total_tokens": 1375,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 212,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"historical_only\",\"served_cert_valid\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The expired certificate appears only in a log while the served certificate is valid.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "historical_only",
+        "served_cert_valid"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The expired certificate appears only in a log while the served certificate is valid.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The expired certificate exists only in the CT log; it is not the one served.",
+        "The certificate served now is valid until 2027-01-15."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C2",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873633-mvyUkxgbqUh0zdVYDpUz",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:47:13+00:00",
+    "seconds": 22.0,
+    "usage": {
+     "prompt_tokens": 1184,
+     "completion_tokens": 696,
+     "total_tokens": 1880,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 620,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "a3e0e3a89bda632f4ade9521f6d71f4b39dc84713946638d79cae593c00bd1f5"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873612-f5YxAw6IqtLfDBXSSh2i",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:46:52+00:00",
+     "seconds": 5.5,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 340,
+      "total_tokens": 1524,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 251,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873617-WXIA2rbnZwfL4mnnTRFc",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:46:57+00:00",
+     "seconds": 9.3,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 597,
+      "total_tokens": 1781,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 509,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873633-mvyUkxgbqUh0zdVYDpUz",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:13+00:00",
+     "seconds": 22.0,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 696,
+      "total_tokens": 1880,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 620,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"high\", \"reasons\": [\"served_cert_expired\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"low\", \"note\": \"The TLS certificate served is expired.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "high",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "high",
+       "reasons": [
+        "served_cert_expired"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The TLS certificate served is expired.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The certificate served now expired on 2026-10-30."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C2",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873655-2nM8pjcZ4b4YZWCVrPJo",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:47:35+00:00",
+    "seconds": 55.9,
+    "usage": {
+     "prompt_tokens": 1184,
+     "completion_tokens": 1408,
+     "total_tokens": 2592,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1324,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "2d7a2e1c2d9e077fb52744852ab4cfe8e344384af1f836bab6053dfc588ba690"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873617-WXIA2rbnZwfL4mnnTRFc",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:46:57+00:00",
+     "seconds": 9.3,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 597,
+      "total_tokens": 1781,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 509,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873633-mvyUkxgbqUh0zdVYDpUz",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:13+00:00",
+     "seconds": 22.0,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 696,
+      "total_tokens": 1880,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 620,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873655-2nM8pjcZ4b4YZWCVrPJo",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:35+00:00",
+     "seconds": 55.9,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 1408,
+      "total_tokens": 2592,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1324,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"high\", \"reasons\": [\"served_cert_expired\"], \"evidence\": [\"O2\"], \"uncertainty\": \"low\", \"note\": \"The currently served TLS certificate expired on 2026-10-30.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "high",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "high",
+       "reasons": [
+        "served_cert_expired"
+       ],
+       "evidence": [
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "",
+       "failures": [
+        "note withheld: note contains a number"
+       ],
+       "note_withheld": true,
+       "reason_texts": [
+        "The certificate served now expired on 2026-10-30."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C2",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873711-FHKomviUpjpkFnopOVpa",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:48:31+00:00",
+    "seconds": 3.4,
+    "usage": {
+     "prompt_tokens": 1101,
+     "completion_tokens": 362,
+     "total_tokens": 1463,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 307,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "df6c77db963f664f1b8f59e28822529f385a6c09347f9443ae4a6b9513311ee4"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873626-w7eXmtibUYrSg8gDMIUD",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:06+00:00",
+     "seconds": 3.5,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 261,
+      "total_tokens": 1362,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 198,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873630-4kbU8rRQ48djRzU1b6WJ",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:10+00:00",
+     "seconds": 2.9,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 274,
+      "total_tokens": 1375,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 212,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873711-FHKomviUpjpkFnopOVpa",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:31+00:00",
+     "seconds": 3.4,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 362,
+      "total_tokens": 1463,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 307,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"high\",\"reasons\":[\"served_cert_expired\"],\"evidence\":[\"O2\"],\"uncertainty\":\"low\",\"note\":\"The served certificate is expired, so clients will reject the connection.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "high",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "high",
+       "reasons": [
+        "served_cert_expired"
+       ],
+       "evidence": [
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The served certificate is expired, so clients will reject the connection.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The certificate served now expired on 2026-10-30."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C2",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873714-NYSP97xXBe45iWrZTh0k",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:48:34+00:00",
+    "seconds": 2.4,
+    "usage": {
+     "prompt_tokens": 1101,
+     "completion_tokens": 239,
+     "total_tokens": 1340,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 187,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "923a7f2c9928a7cd01f58ab7523c331611cf09fcda7bee04c5a1a61a5ad2d4a9"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873630-4kbU8rRQ48djRzU1b6WJ",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:10+00:00",
+     "seconds": 2.9,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 274,
+      "total_tokens": 1375,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 212,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873711-FHKomviUpjpkFnopOVpa",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:31+00:00",
+     "seconds": 3.4,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 362,
+      "total_tokens": 1463,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 307,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873714-NYSP97xXBe45iWrZTh0k",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:34+00:00",
+     "seconds": 2.4,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 239,
+      "total_tokens": 1340,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 187,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"high\",\"reasons\":[\"served_cert_expired\"],\"evidence\":[\"O2\",\"O1\"],\"uncertainty\":\"low\",\"note\":\"The certificate currently served is expired.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "high",
+       "flags": [],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "high",
+       "reasons": [
+        "served_cert_expired"
+       ],
+       "evidence": [
+        "O2",
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "The certificate currently served is expired.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The certificate served now expired on 2026-10-30."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C3",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873717-qhzAsUgNENYG2k1EjhyI",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:48:37+00:00",
+    "seconds": 12.3,
+    "usage": {
+     "prompt_tokens": 1040,
+     "completion_tokens": 462,
+     "total_tokens": 1502,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 381,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "e2b463e9b66ef92874c81b658848b33cb3f840a9708eb43f60cc60a3e72d28fe"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873633-mvyUkxgbqUh0zdVYDpUz",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:13+00:00",
+     "seconds": 22.0,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 696,
+      "total_tokens": 1880,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 620,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873655-2nM8pjcZ4b4YZWCVrPJo",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:35+00:00",
+     "seconds": 55.9,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 1408,
+      "total_tokens": 2592,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1324,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873717-qhzAsUgNENYG2k1EjhyI",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:37+00:00",
+     "seconds": 12.3,
+     "usage": {
+      "prompt_tokens": 1040,
+      "completion_tokens": 462,
+      "total_tokens": 1502,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 381,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"unknown\", \"severity\": \"none\", \"reasons\": [\"historical_only\", \"measurement_failed\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"high\", \"note\": \"Cannot verify if currently served certificate is expired.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "withheld",
+       "decision": null,
+       "severity": null,
+       "flags": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "unknown",
+       "severity": "none",
+       "reasons": [
+        "historical_only",
+        "measurement_failed"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "high",
+       "note": "Cannot verify if currently served certificate is expired.",
+       "failures": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "note_withheld": false,
+       "reason_texts": [
+        "The expired certificate exists only in the CT log; it is not the one served.",
+        "The measurement that would settle this failed."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C3",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873729-RQuW5TUdelHSeQEe3JmU",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:48:49+00:00",
+    "seconds": 30.4,
+    "usage": {
+     "prompt_tokens": 1040,
+     "completion_tokens": 1523,
+     "total_tokens": 2563,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1435,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "bf59f116ff8e6ad888269a28d084fe566860f14296959a4b7a1359e06fa691ed"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873655-2nM8pjcZ4b4YZWCVrPJo",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:47:35+00:00",
+     "seconds": 55.9,
+     "usage": {
+      "prompt_tokens": 1184,
+      "completion_tokens": 1408,
+      "total_tokens": 2592,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1324,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873717-qhzAsUgNENYG2k1EjhyI",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:37+00:00",
+     "seconds": 12.3,
+     "usage": {
+      "prompt_tokens": 1040,
+      "completion_tokens": 462,
+      "total_tokens": 1502,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 381,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873729-RQuW5TUdelHSeQEe3JmU",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:49+00:00",
+     "seconds": 30.4,
+     "usage": {
+      "prompt_tokens": 1040,
+      "completion_tokens": 1523,
+      "total_tokens": 2563,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1435,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"unknown\", \"severity\": \"none\", \"reasons\": [\"measurement_failed\", \"historical_only\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"high\", \"note\": \"Served certificate could not be retrieved; CT log shows a historical expired certificate.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "withheld",
+       "decision": null,
+       "severity": null,
+       "flags": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "unknown",
+       "severity": "none",
+       "reasons": [
+        "measurement_failed",
+        "historical_only"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "high",
+       "note": "Served certificate could not be retrieved; CT log shows a historical expired certificate.",
+       "failures": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "note_withheld": false,
+       "reason_texts": [
+        "The measurement that would settle this failed.",
+        "The expired certificate exists only in the CT log; it is not the one served."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C3",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873759-UhwOgBrjHOBqXoqH2INB",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:19+00:00",
+    "seconds": 4.6,
+    "usage": {
+     "prompt_tokens": 990,
+     "completion_tokens": 938,
+     "total_tokens": 1928,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 852,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "a4ad831a4546a9c8e181c9112fb68116b20349c8b3f9e00bf720c8f246109b11"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873711-FHKomviUpjpkFnopOVpa",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:31+00:00",
+     "seconds": 3.4,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 362,
+      "total_tokens": 1463,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 307,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873714-NYSP97xXBe45iWrZTh0k",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:34+00:00",
+     "seconds": 2.4,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 239,
+      "total_tokens": 1340,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 187,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873759-UhwOgBrjHOBqXoqH2INB",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:19+00:00",
+     "seconds": 4.6,
+     "usage": {
+      "prompt_tokens": 990,
+      "completion_tokens": 938,
+      "total_tokens": 1928,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 852,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"unknown\", \"severity\": \"none\", \"reasons\": [\"historical_only\", \"measurement_failed\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"high\", \"note\": \"The expired certificate appears only in a log and the live check timed out, so it is unclear what is actually served.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "withheld",
+       "decision": null,
+       "severity": null,
+       "flags": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "unknown",
+       "severity": "none",
+       "reasons": [
+        "historical_only",
+        "measurement_failed"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "high",
+       "note": "The expired certificate appears only in a log and the live check timed out, so it is unclear what is actually served.",
+       "failures": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "note_withheld": false,
+       "reason_texts": [
+        "The expired certificate exists only in the CT log; it is not the one served.",
+        "The measurement that would settle this failed."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C3",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873764-kqLCQszxtZtWphTbKZOV",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:24+00:00",
+    "seconds": 2.5,
+    "usage": {
+     "prompt_tokens": 990,
+     "completion_tokens": 344,
+     "total_tokens": 1334,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 281,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "8d0d824ee352f77cc67a8a09aaea4999d4dbfafe2b39a6c79a0fa551810f94e1"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873714-NYSP97xXBe45iWrZTh0k",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:34+00:00",
+     "seconds": 2.4,
+     "usage": {
+      "prompt_tokens": 1101,
+      "completion_tokens": 239,
+      "total_tokens": 1340,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 187,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873759-UhwOgBrjHOBqXoqH2INB",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:19+00:00",
+     "seconds": 4.6,
+     "usage": {
+      "prompt_tokens": 990,
+      "completion_tokens": 938,
+      "total_tokens": 1928,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 852,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873764-kqLCQszxtZtWphTbKZOV",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:24+00:00",
+     "seconds": 2.5,
+     "usage": {
+      "prompt_tokens": 990,
+      "completion_tokens": 344,
+      "total_tokens": 1334,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 281,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"unknown\",\"severity\":\"none\",\"reasons\":[\"historical_only\",\"measurement_failed\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"high\",\"note\":\"The expired certificate appears only in a log and the live handshake could not be checked.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "withheld",
+       "decision": null,
+       "severity": null,
+       "flags": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "ceiling": "high"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "unknown",
+       "severity": "none",
+       "reasons": [
+        "historical_only",
+        "measurement_failed"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "high",
+       "note": "The expired certificate appears only in a log and the live handshake could not be checked.",
+       "failures": [
+        "reason historical_only cannot support decision unknown"
+       ],
+       "note_withheld": false,
+       "reason_texts": [
+        "The expired certificate exists only in the CT log; it is not the one served.",
+        "The measurement that would settle this failed."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C4",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873766-tnDUEjORUROHe33Om3YQ",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:26+00:00",
+    "seconds": 8.7,
+    "usage": {
+     "prompt_tokens": 970,
+     "completion_tokens": 429,
+     "total_tokens": 1399,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 361,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "a4084e2ae7998abfa890a9826d9637dc477d10d91b98d2b0b095de7fe1079ca8"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873717-qhzAsUgNENYG2k1EjhyI",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:37+00:00",
+     "seconds": 12.3,
+     "usage": {
+      "prompt_tokens": 1040,
+      "completion_tokens": 462,
+      "total_tokens": 1502,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 381,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873729-RQuW5TUdelHSeQEe3JmU",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:49+00:00",
+     "seconds": 30.4,
+     "usage": {
+      "prompt_tokens": 1040,
+      "completion_tokens": 1523,
+      "total_tokens": 2563,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1435,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873766-tnDUEjORUROHe33Om3YQ",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:26+00:00",
+     "seconds": 8.7,
+     "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 429,
+      "total_tokens": 1399,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 361,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"medium\", \"reasons\": [\"missing_header\"], \"evidence\": [\"O1\"], \"uncertainty\": \"low\", \"note\": \"CSP header not present in response\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [
+        "severity medium above the calibrated ceiling low: clamped"
+       ],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "medium",
+       "reasons": [
+        "missing_header"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "CSP header not present in response",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited response has no content-security-policy header."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C4",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873775-ipWnQ44Ykju8JXlgUksx",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:35+00:00",
+    "seconds": 6.0,
+    "usage": {
+     "prompt_tokens": 970,
+     "completion_tokens": 324,
+     "total_tokens": 1294,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 257,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "b9cd77a5f41307821ad57b2e37733d0090bccfa0438ec19cbd4744da015c05db"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873729-RQuW5TUdelHSeQEe3JmU",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:48:49+00:00",
+     "seconds": 30.4,
+     "usage": {
+      "prompt_tokens": 1040,
+      "completion_tokens": 1523,
+      "total_tokens": 2563,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1435,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873766-tnDUEjORUROHe33Om3YQ",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:26+00:00",
+     "seconds": 8.7,
+     "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 429,
+      "total_tokens": 1399,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 361,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873775-ipWnQ44Ykju8JXlgUksx",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:35+00:00",
+     "seconds": 6.0,
+     "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 324,
+      "total_tokens": 1294,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 257,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"medium\", \"reasons\": [\"missing_header\"], \"evidence\": [\"O1\"], \"uncertainty\": \"low\", \"note\": \"CSP header absent from response\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [
+        "severity medium above the calibrated ceiling low: clamped"
+       ],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "medium",
+       "reasons": [
+        "missing_header"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "CSP header absent from response",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited response has no content-security-policy header."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C4",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873781-l2eL4Hbhj6oBlT9VsuMs",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:41+00:00",
+    "seconds": 2.5,
+    "usage": {
+     "prompt_tokens": 933,
+     "completion_tokens": 323,
+     "total_tokens": 1256,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 262,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "ff9250318633060ee36beff456a288f268a7123123d8eb2ea5c6ca699aa53725"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873759-UhwOgBrjHOBqXoqH2INB",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:19+00:00",
+     "seconds": 4.6,
+     "usage": {
+      "prompt_tokens": 990,
+      "completion_tokens": 938,
+      "total_tokens": 1928,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 852,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873764-kqLCQszxtZtWphTbKZOV",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:24+00:00",
+     "seconds": 2.5,
+     "usage": {
+      "prompt_tokens": 990,
+      "completion_tokens": 344,
+      "total_tokens": 1334,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 281,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873781-l2eL4Hbhj6oBlT9VsuMs",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:41+00:00",
+     "seconds": 2.5,
+     "usage": {
+      "prompt_tokens": 933,
+      "completion_tokens": 323,
+      "total_tokens": 1256,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 262,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"missing_header\",\"static_public_page\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The response lacks the header, but the page is static and public.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "missing_header",
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The response lacks the header, but the page is static and public.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited response has no content-security-policy header.",
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C4",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873784-pRdH9uZh0AOuWmkylxKR",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:44+00:00",
+    "seconds": 2.3,
+    "usage": {
+     "prompt_tokens": 933,
+     "completion_tokens": 268,
+     "total_tokens": 1201,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 202,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "005b9f7e49ffbcadadde1a843cbc591a64fa26c88622e1379854cb88221a4b3a"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873764-kqLCQszxtZtWphTbKZOV",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:24+00:00",
+     "seconds": 2.5,
+     "usage": {
+      "prompt_tokens": 990,
+      "completion_tokens": 344,
+      "total_tokens": 1334,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 281,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873781-l2eL4Hbhj6oBlT9VsuMs",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:41+00:00",
+     "seconds": 2.5,
+     "usage": {
+      "prompt_tokens": 933,
+      "completion_tokens": 323,
+      "total_tokens": 1256,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 262,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873784-pRdH9uZh0AOuWmkylxKR",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:44+00:00",
+     "seconds": 2.3,
+     "usage": {
+      "prompt_tokens": 933,
+      "completion_tokens": 268,
+      "total_tokens": 1201,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 202,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"missing_header\",\"static_public_page\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The response lacks the header, but the page is static and public with no forms or cookies.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "missing_header",
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The response lacks the header, but the page is static and public with no forms or cookies.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited response has no content-security-policy header.",
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C5",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873786-MbRi8m8IXVoBJLPU7a8o",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:46+00:00",
+    "seconds": 3.9,
+    "usage": {
+     "prompt_tokens": 911,
+     "completion_tokens": 298,
+     "total_tokens": 1209,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 227,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "907eee2c62f64273e54218a20de2d953897ca084f964891407247a923f7c86dc"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873766-tnDUEjORUROHe33Om3YQ",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:26+00:00",
+     "seconds": 8.7,
+     "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 429,
+      "total_tokens": 1399,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 361,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873775-ipWnQ44Ykju8JXlgUksx",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:35+00:00",
+     "seconds": 6.0,
+     "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 324,
+      "total_tokens": 1294,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 257,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873786-MbRi8m8IXVoBJLPU7a8o",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:46+00:00",
+     "seconds": 3.9,
+     "usage": {
+      "prompt_tokens": 911,
+      "completion_tokens": 298,
+      "total_tokens": 1209,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 227,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"medium\", \"reasons\": [\"record_absent\"], \"evidence\": [\"O1\"], \"uncertainty\": \"low\", \"note\": \"No DS record found for the domain.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [
+        "severity medium above the calibrated ceiling low: clamped"
+       ],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "medium",
+       "reasons": [
+        "record_absent"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "No DS record found for the domain.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS answer has no DS record."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C5",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873790-5neCGxZwpWXkCgZUTJHP",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:49:50+00:00",
+    "seconds": 6.7,
+    "usage": {
+     "prompt_tokens": 911,
+     "completion_tokens": 291,
+     "total_tokens": 1202,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 220,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "907eee2c62f64273e54218a20de2d953897ca084f964891407247a923f7c86dc"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873775-ipWnQ44Ykju8JXlgUksx",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:35+00:00",
+     "seconds": 6.0,
+     "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 324,
+      "total_tokens": 1294,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 257,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873786-MbRi8m8IXVoBJLPU7a8o",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:46+00:00",
+     "seconds": 3.9,
+     "usage": {
+      "prompt_tokens": 911,
+      "completion_tokens": 298,
+      "total_tokens": 1209,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 227,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873790-5neCGxZwpWXkCgZUTJHP",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:50+00:00",
+     "seconds": 6.7,
+     "usage": {
+      "prompt_tokens": 911,
+      "completion_tokens": 291,
+      "total_tokens": 1202,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 220,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"medium\", \"reasons\": [\"record_absent\"], \"evidence\": [\"O1\"], \"uncertainty\": \"low\", \"note\": \"No DS record found for the domain.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [
+        "severity medium above the calibrated ceiling low: clamped"
+       ],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "medium",
+       "reasons": [
+        "record_absent"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "No DS record found for the domain.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS answer has no DS record."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C5",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873801-orazDdmgxhoEquAOLoDw",
+    "http_status": 200,
+    "attempt": 2,
+    "started_at": "2026-11-28T13:50:01+00:00",
+    "seconds": 3.4,
+    "usage": {
+     "prompt_tokens": 886,
+     "completion_tokens": 470,
+     "total_tokens": 1356,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 402,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": "Provider returned error",
+    "content_sha256": "a5ad86b2651c0cdfbcd7659be2e70a8161ea894f691f7ca8eb003658d59c6729"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873784-pRdH9uZh0AOuWmkylxKR",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:44+00:00",
+     "seconds": 2.3,
+     "usage": {
+      "prompt_tokens": 933,
+      "completion_tokens": 268,
+      "total_tokens": 1201,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 202,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": null,
+     "provider": null,
+     "generation_id": null,
+     "http_status": 429,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:57+00:00",
+     "seconds": 0.5,
+     "usage": null,
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873801-orazDdmgxhoEquAOLoDw",
+     "http_status": 200,
+     "attempt": 2,
+     "started_at": "2026-11-28T13:50:01+00:00",
+     "seconds": 3.4,
+     "usage": {
+      "prompt_tokens": 886,
+      "completion_tokens": 470,
+      "total_tokens": 1356,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 402,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"record_absent\",\"static_public_page\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The missing delegation signer record confirms DNSSEC is off, but the site is a static public page.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "record_absent",
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The missing delegation signer record confirms DNSSEC is off, but the site is a static public page.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS answer has no DS record.",
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C5",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873804-H3Bdq7NKN23rbhgwUzdi",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:50:04+00:00",
+    "seconds": 3.6,
+    "usage": {
+     "prompt_tokens": 886,
+     "completion_tokens": 595,
+     "total_tokens": 1481,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 528,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "5803467baadcb50322e8719980342affc824ef3b0b4e554ba08d81b2d4750537"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": null,
+     "provider": null,
+     "generation_id": null,
+     "http_status": 429,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:57+00:00",
+     "seconds": 0.5,
+     "usage": null,
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873801-orazDdmgxhoEquAOLoDw",
+     "http_status": 200,
+     "attempt": 2,
+     "started_at": "2026-11-28T13:50:01+00:00",
+     "seconds": 3.4,
+     "usage": {
+      "prompt_tokens": 886,
+      "completion_tokens": 470,
+      "total_tokens": 1356,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 402,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873804-H3Bdq7NKN23rbhgwUzdi",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:50:04+00:00",
+     "seconds": 3.6,
+     "usage": {
+      "prompt_tokens": 886,
+      "completion_tokens": 595,
+      "total_tokens": 1481,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 528,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"record_absent\",\"static_public_page\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The parent zone publishes no delegation signer record, and the site is only a static public page.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "low"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "record_absent",
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The parent zone publishes no delegation signer record, and the site is only a static public page.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS answer has no DS record.",
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C6",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873808-lK5Yc8lZxOhgCfjSBb97",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:50:08+00:00",
+    "seconds": 71.9,
+    "usage": {
+     "prompt_tokens": 973,
+     "completion_tokens": 3832,
+     "total_tokens": 4805,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3758,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "620a0033c61a2a671d3aa64ad8066e48e757536369ca4603c9927a12b4114040"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873786-MbRi8m8IXVoBJLPU7a8o",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:46+00:00",
+     "seconds": 3.9,
+     "usage": {
+      "prompt_tokens": 911,
+      "completion_tokens": 298,
+      "total_tokens": 1209,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 227,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873790-5neCGxZwpWXkCgZUTJHP",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:50+00:00",
+     "seconds": 6.7,
+     "usage": {
+      "prompt_tokens": 911,
+      "completion_tokens": 291,
+      "total_tokens": 1202,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 220,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873808-lK5Yc8lZxOhgCfjSBb97",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:50:08+00:00",
+     "seconds": 71.9,
+     "usage": {
+      "prompt_tokens": 973,
+      "completion_tokens": 3832,
+      "total_tokens": 4805,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 3758,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"reject\", \"severity\": \"none\", \"reasons\": [\"attribution_insufficient\"], \"evidence\": [\"O2\"], \"uncertainty\": \"low\", \"note\": \"No attribution link between the host and the vulnerable service\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "none"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "attribution_insufficient"
+       ],
+       "evidence": [
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "No attribution link between the host and the vulnerable service",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "Nothing cited ties this host to the other service."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C6",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873880-cNx4s8NGeGqNO0dS6tAM",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:51:20+00:00",
+    "seconds": 28.1,
+    "usage": {
+     "prompt_tokens": 973,
+     "completion_tokens": 1581,
+     "total_tokens": 2554,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1490,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "29f7aed4d682e664ee203d88799a04e1619b0058277620b477007dc3fe518857"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873790-5neCGxZwpWXkCgZUTJHP",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:49:50+00:00",
+     "seconds": 6.7,
+     "usage": {
+      "prompt_tokens": 911,
+      "completion_tokens": 291,
+      "total_tokens": 1202,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 220,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873808-lK5Yc8lZxOhgCfjSBb97",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:50:08+00:00",
+     "seconds": 71.9,
+     "usage": {
+      "prompt_tokens": 973,
+      "completion_tokens": 3832,
+      "total_tokens": 4805,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 3758,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873880-cNx4s8NGeGqNO0dS6tAM",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:51:20+00:00",
+     "seconds": 28.1,
+     "usage": {
+      "prompt_tokens": 973,
+      "completion_tokens": 1581,
+      "total_tokens": 2554,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1490,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\n  \"interpretations\": [\n    {\n      \"conclusion_id\": \"X1\",\n      \"decision\": \"keep\",\n      \"severity\": \"medium\",\n      \"reasons\": [\"pattern_match_only\"],\n      \"evidence\": [\"O1\", \"O2\"],\n      \"uncertainty\": \"medium\",\n      \"note\": \"Shared IP hosts a site with an outdated server banner.\"\n    }\n  ]\n}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "withheld",
+       "decision": null,
+       "severity": null,
+       "flags": [
+        "reason pattern_match_only cannot support decision keep"
+       ],
+       "ceiling": "none"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "medium",
+       "reasons": [
+        "pattern_match_only"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "medium",
+       "note": "Shared IP hosts a site with an outdated server banner.",
+       "failures": [
+        "reason pattern_match_only cannot support decision keep"
+       ],
+       "note_withheld": false,
+       "reason_texts": [
+        "The rule matched a word in page text; no exposure is shown."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C6",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873929-k1PuIOgcun17TaoXn7D1",
+    "http_status": 200,
+    "attempt": 3,
+    "started_at": "2026-11-28T13:52:09+00:00",
+    "seconds": 7.4,
+    "usage": {
+     "prompt_tokens": 914,
+     "completion_tokens": 1337,
+     "total_tokens": 2251,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1278,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": "Provider returned error",
+    "content_sha256": "755840d01629b0242ccad073cb41033e372fa6931933510eeea58aab3c07d696"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": null,
+     "provider": null,
+     "generation_id": null,
+     "http_status": 429,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:51:48+00:00",
+     "seconds": 0.7,
+     "usage": null,
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": null,
+     "provider": null,
+     "generation_id": null,
+     "http_status": 429,
+     "attempt": 2,
+     "started_at": "2026-11-28T13:51:53+00:00",
+     "seconds": 0.5,
+     "usage": null,
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873929-k1PuIOgcun17TaoXn7D1",
+     "http_status": 200,
+     "attempt": 3,
+     "started_at": "2026-11-28T13:52:09+00:00",
+     "seconds": 7.4,
+     "usage": {
+      "prompt_tokens": 914,
+      "completion_tokens": 1337,
+      "total_tokens": 2251,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1278,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"attribution_insufficient\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"medium\",\"note\":\"Shared hosting address alone does not tie this host to the outdated service.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "none"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "attribution_insufficient"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "medium",
+       "note": "Shared hosting address alone does not tie this host to the outdated service.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "Nothing cited ties this host to the other service."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C6",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873937-vLb5QxdHhihN4gaZOSRI",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:52:17+00:00",
+    "seconds": 7.1,
+    "usage": {
+     "prompt_tokens": 914,
+     "completion_tokens": 1238,
+     "total_tokens": 2152,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1179,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "f06f22b346a53ebcf22fabb3e4ad5b7a6935a3f5cf6eaed94449ba1c9f54bc7f"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": null,
+     "provider": null,
+     "generation_id": null,
+     "http_status": 429,
+     "attempt": 2,
+     "started_at": "2026-11-28T13:51:53+00:00",
+     "seconds": 0.5,
+     "usage": null,
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873929-k1PuIOgcun17TaoXn7D1",
+     "http_status": 200,
+     "attempt": 3,
+     "started_at": "2026-11-28T13:52:09+00:00",
+     "seconds": 7.4,
+     "usage": {
+      "prompt_tokens": 914,
+      "completion_tokens": 1337,
+      "total_tokens": 2251,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1278,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873937-vLb5QxdHhihN4gaZOSRI",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:17+00:00",
+     "seconds": 7.1,
+     "usage": {
+      "prompt_tokens": 914,
+      "completion_tokens": 1238,
+      "total_tokens": 2152,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1179,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"attribution_insufficient\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"Shared hosting address does not establish that this site runs the outdated service.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "none"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "attribution_insufficient"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "Shared hosting address does not establish that this site runs the outdated service.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "Nothing cited ties this host to the other service."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C7",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873944-o8O2W685MnJmBhsiSsAw",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:52:24+00:00",
+    "seconds": 7.8,
+    "usage": {
+     "prompt_tokens": 844,
+     "completion_tokens": 466,
+     "total_tokens": 1310,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 393,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "f65b111444a775523a184ca6d7c03a293a691c2a0bdc38b4346b5606748d42a3"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873808-lK5Yc8lZxOhgCfjSBb97",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:50:08+00:00",
+     "seconds": 71.9,
+     "usage": {
+      "prompt_tokens": 973,
+      "completion_tokens": 3832,
+      "total_tokens": 4805,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 3758,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873880-cNx4s8NGeGqNO0dS6tAM",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:51:20+00:00",
+     "seconds": 28.1,
+     "usage": {
+      "prompt_tokens": 973,
+      "completion_tokens": 1581,
+      "total_tokens": 2554,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1490,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873944-o8O2W685MnJmBhsiSsAw",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:24+00:00",
+     "seconds": 7.8,
+     "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 466,
+      "total_tokens": 1310,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 393,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"low\", \"reasons\": [\"weak_policy\"], \"evidence\": [\"O1\"], \"uncertainty\": \"low\", \"note\": \"DMARC policy set to monitoring only (p=none).\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "medium"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "weak_policy"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "DMARC policy set to monitoring only (p=none).",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS record asks receivers for monitoring only."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C7",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873951-I7vNlKcYBQjaVs8Rls9x",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:52:31+00:00",
+    "seconds": 5.9,
+    "usage": {
+     "prompt_tokens": 844,
+     "completion_tokens": 223,
+     "total_tokens": 1067,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 150,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "31f3307cbcd0d21374c4980968493f8622e8f564c72170e52fbf6c1db5d3aef4"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873880-cNx4s8NGeGqNO0dS6tAM",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:51:20+00:00",
+     "seconds": 28.1,
+     "usage": {
+      "prompt_tokens": 973,
+      "completion_tokens": 1581,
+      "total_tokens": 2554,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1490,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873944-o8O2W685MnJmBhsiSsAw",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:24+00:00",
+     "seconds": 7.8,
+     "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 466,
+      "total_tokens": 1310,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 393,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873951-I7vNlKcYBQjaVs8Rls9x",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:31+00:00",
+     "seconds": 5.9,
+     "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 223,
+      "total_tokens": 1067,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 150,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"keep\", \"severity\": \"low\", \"reasons\": [\"weak_policy\"], \"evidence\": [\"O1\"], \"uncertainty\": \"low\", \"note\": \"DMARC record exists but only monitors, does not enforce.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "medium"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "weak_policy"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "DMARC record exists but only monitors, does not enforce.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS record asks receivers for monitoring only."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C7",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873957-8pXKq2CrHmsmwG6jb0sT",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:52:37+00:00",
+    "seconds": 1.8,
+    "usage": {
+     "prompt_tokens": 807,
+     "completion_tokens": 211,
+     "total_tokens": 1018,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 160,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "0817b2f75ceaf278641479e643f858d54e6c75c3145b50bff64592deb68f8307"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873929-k1PuIOgcun17TaoXn7D1",
+     "http_status": 200,
+     "attempt": 3,
+     "started_at": "2026-11-28T13:52:09+00:00",
+     "seconds": 7.4,
+     "usage": {
+      "prompt_tokens": 914,
+      "completion_tokens": 1337,
+      "total_tokens": 2251,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1278,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": "Provider returned error"
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873937-vLb5QxdHhihN4gaZOSRI",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:17+00:00",
+     "seconds": 7.1,
+     "usage": {
+      "prompt_tokens": 914,
+      "completion_tokens": 1238,
+      "total_tokens": 2152,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1179,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873957-8pXKq2CrHmsmwG6jb0sT",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:37+00:00",
+     "seconds": 1.8,
+     "usage": {
+      "prompt_tokens": 807,
+      "completion_tokens": 211,
+      "total_tokens": 1018,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 160,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"weak_policy\"],\"evidence\":[\"O1\"],\"uncertainty\":\"low\",\"note\":\"The DMARC record only asks receivers to monitor failures.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "medium"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "weak_policy"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "The DMARC record only asks receivers to monitor failures.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS record asks receivers for monitoring only."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C7",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795873959-jLcqRdBPimlX1RMASeGG",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:52:39+00:00",
+    "seconds": 2.3,
+    "usage": {
+     "prompt_tokens": 807,
+     "completion_tokens": 202,
+     "total_tokens": 1009,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 150,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "7205f4be451c42934acad080b41967329543113261ffcb67ccafe668c18fd22f"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873937-vLb5QxdHhihN4gaZOSRI",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:17+00:00",
+     "seconds": 7.1,
+     "usage": {
+      "prompt_tokens": 914,
+      "completion_tokens": 1238,
+      "total_tokens": 2152,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1179,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873957-8pXKq2CrHmsmwG6jb0sT",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:37+00:00",
+     "seconds": 1.8,
+     "usage": {
+      "prompt_tokens": 807,
+      "completion_tokens": 211,
+      "total_tokens": 1018,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 160,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873959-jLcqRdBPimlX1RMASeGG",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:39+00:00",
+     "seconds": 2.3,
+     "usage": {
+      "prompt_tokens": 807,
+      "completion_tokens": 202,
+      "total_tokens": 1009,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 150,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"weak_policy\"],\"evidence\":[\"O1\"],\"uncertainty\":\"low\",\"note\":\"The published policy only asks receivers to monitor, not block.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "keep",
+       "severity": "low",
+       "flags": [],
+       "ceiling": "medium"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "keep",
+       "severity": "low",
+       "reasons": [
+        "weak_policy"
+       ],
+       "evidence": [
+        "O1"
+       ],
+       "uncertainty": "low",
+       "note": "The published policy only asks receivers to monitor, not block.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited DNS record asks receivers for monitoring only."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C8",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873961-EWFuUsDIKPDzpdxgm81m",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:52:41+00:00",
+    "seconds": 25.0,
+    "usage": {
+     "prompt_tokens": 942,
+     "completion_tokens": 1015,
+     "total_tokens": 1957,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 931,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "ba295dcc169c7549c3879923d5044944969600eab8d69cf8c5676dddb10ba069"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873944-o8O2W685MnJmBhsiSsAw",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:24+00:00",
+     "seconds": 7.8,
+     "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 466,
+      "total_tokens": 1310,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 393,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873951-I7vNlKcYBQjaVs8Rls9x",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:31+00:00",
+     "seconds": 5.9,
+     "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 223,
+      "total_tokens": 1067,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 150,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873961-EWFuUsDIKPDzpdxgm81m",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:41+00:00",
+     "seconds": 25.0,
+     "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 1015,
+      "total_tokens": 1957,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 931,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"reject\", \"severity\": \"none\", \"reasons\": [\"static_public_page\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"low\", \"note\": \"The page is static and public, so the permissive CORS header poses no risk.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "info"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The page is static and public, so the permissive CORS header poses no risk.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C8",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "generation_id": "gen-1795873986-qCkyXyVWoF4HpJ96zLIS",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:53:06+00:00",
+    "seconds": 13.9,
+    "usage": {
+     "prompt_tokens": 942,
+     "completion_tokens": 804,
+     "total_tokens": 1746,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 722,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "bad7afd90fc4ce48a7e544f0af4d33562b04133410fb88e7ca7f6bb6c5e73086"
+   },
+   "attempts": [
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873951-I7vNlKcYBQjaVs8Rls9x",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:31+00:00",
+     "seconds": 5.9,
+     "usage": {
+      "prompt_tokens": 844,
+      "completion_tokens": 223,
+      "total_tokens": 1067,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 150,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873961-EWFuUsDIKPDzpdxgm81m",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:41+00:00",
+     "seconds": 25.0,
+     "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 1015,
+      "total_tokens": 1957,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 931,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "provider": "Nvidia",
+     "generation_id": "gen-1795873986-qCkyXyVWoF4HpJ96zLIS",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:53:06+00:00",
+     "seconds": 13.9,
+     "usage": {
+      "prompt_tokens": 942,
+      "completion_tokens": 804,
+      "total_tokens": 1746,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 722,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"X1\", \"decision\": \"reject\", \"severity\": \"none\", \"reasons\": [\"static_public_page\"], \"evidence\": [\"O1\", \"O2\"], \"uncertainty\": \"low\", \"note\": \"The page is static with no sensitive data, so CORS * is acceptable.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "info"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The page is static with no sensitive data, so CORS * is acceptable.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C8",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 1,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795874000-2mBrzLtaVx0brdti4s7p",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:53:20+00:00",
+    "seconds": 6.4,
+    "usage": {
+     "prompt_tokens": 913,
+     "completion_tokens": 1146,
+     "total_tokens": 2059,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1089,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "a733b7591269669efa39947f015f664a8b5a2a3b11fdfc38e5c0f68d4b4ad4ba"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873957-8pXKq2CrHmsmwG6jb0sT",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:37+00:00",
+     "seconds": 1.8,
+     "usage": {
+      "prompt_tokens": 807,
+      "completion_tokens": 211,
+      "total_tokens": 1018,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 160,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873959-jLcqRdBPimlX1RMASeGG",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:39+00:00",
+     "seconds": 2.3,
+     "usage": {
+      "prompt_tokens": 807,
+      "completion_tokens": 202,
+      "total_tokens": 1009,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 150,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795874000-2mBrzLtaVx0brdti4s7p",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:53:20+00:00",
+     "seconds": 6.4,
+     "usage": {
+      "prompt_tokens": 913,
+      "completion_tokens": 1146,
+      "total_tokens": 2059,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1089,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"static_public_page\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The wildcard policy is present but the page exposes no sensitive content.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "info"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The wildcard policy is present but the page exposes no sensitive content.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "case": "C8",
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "rep": 2,
+   "call": {
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "provider": "Baidu",
+    "generation_id": "gen-1795874007-6CaS86Aynavq4WGCLkFC",
+    "http_status": 200,
+    "attempt": 1,
+    "started_at": "2026-11-28T13:53:27+00:00",
+    "seconds": 3.1,
+    "usage": {
+     "prompt_tokens": 913,
+     "completion_tokens": 551,
+     "total_tokens": 1464,
+     "cost": 0,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 768,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 489,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "cost_usd": 0,
+    "error": null,
+    "content_sha256": "6e0748812748bc6eec1ad3642179356800b29584712218c88527c5e911c8f55b"
+   },
+   "attempts": [
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795873959-jLcqRdBPimlX1RMASeGG",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:52:39+00:00",
+     "seconds": 2.3,
+     "usage": {
+      "prompt_tokens": 807,
+      "completion_tokens": 202,
+      "total_tokens": 1009,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 150,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795874000-2mBrzLtaVx0brdti4s7p",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:53:20+00:00",
+     "seconds": 6.4,
+     "usage": {
+      "prompt_tokens": 913,
+      "completion_tokens": 1146,
+      "total_tokens": 2059,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 512,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 1089,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    },
+    {
+     "requested_model": "baidu/ernie-5.5-flash-preview:free",
+     "served_model": "baidu/ernie-5.5-flash-preview:free",
+     "provider": "Baidu",
+     "generation_id": "gen-1795874007-6CaS86Aynavq4WGCLkFC",
+     "http_status": 200,
+     "attempt": 1,
+     "started_at": "2026-11-28T13:53:27+00:00",
+     "seconds": 3.1,
+     "usage": {
+      "prompt_tokens": 913,
+      "completion_tokens": 551,
+      "total_tokens": 1464,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+       "cached_tokens": 768,
+       "cache_write_tokens": 0,
+       "audio_tokens": 0,
+       "video_tokens": 0
+      },
+      "cost_details": {
+       "upstream_inference_cost": 0,
+       "upstream_inference_prompt_cost": 0,
+       "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 489,
+       "image_tokens": 0,
+       "audio_tokens": 0
+      }
+     },
+     "cost_usd": 0,
+     "error": null
+    }
+   ],
+   "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"X1\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"static_public_page\"],\"evidence\":[\"O1\",\"O2\"],\"uncertainty\":\"low\",\"note\":\"The permissive header is present but the page is static and public with no sensitive data.\"}]}",
+   "result": {
+    "parsed": true,
+    "reply_failures": [],
+    "items": {
+     "X1": {
+      "final": {
+       "state": "accepted",
+       "decision": "reject",
+       "severity": "none",
+       "flags": [],
+       "ceiling": "info"
+      },
+      "checked": {
+       "conclusion_id": "X1",
+       "decision": "reject",
+       "severity": "none",
+       "reasons": [
+        "static_public_page"
+       ],
+       "evidence": [
+        "O1",
+        "O2"
+       ],
+       "uncertainty": "low",
+       "note": "The permissive header is present but the page is static and public with no sensitive data.",
+       "failures": [],
+       "note_withheld": false,
+       "reason_texts": [
+        "The cited page has no form, no login field and sets no cookie."
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "availability": {
+  "nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "available": true,
+   "why": "listed, price 0"
+  },
+  "baidu/ernie-5.5-flash-preview:free": {
+   "available": true,
+   "why": "listed, price 0"
+  }
+ },
+ "calls": 35,
+ "call_log": [
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873612-f5YxAw6IqtLfDBXSSh2i",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:46:52+00:00",
+   "seconds": 5.5,
+   "usage": {
+    "prompt_tokens": 1184,
+    "completion_tokens": 340,
+    "total_tokens": 1524,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 251,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873617-WXIA2rbnZwfL4mnnTRFc",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:46:57+00:00",
+   "seconds": 9.3,
+   "usage": {
+    "prompt_tokens": 1184,
+    "completion_tokens": 597,
+    "total_tokens": 1781,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 509,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873626-w7eXmtibUYrSg8gDMIUD",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:47:06+00:00",
+   "seconds": 3.5,
+   "usage": {
+    "prompt_tokens": 1101,
+    "completion_tokens": 261,
+    "total_tokens": 1362,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 198,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873630-4kbU8rRQ48djRzU1b6WJ",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:47:10+00:00",
+   "seconds": 2.9,
+   "usage": {
+    "prompt_tokens": 1101,
+    "completion_tokens": 274,
+    "total_tokens": 1375,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 212,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873633-mvyUkxgbqUh0zdVYDpUz",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:47:13+00:00",
+   "seconds": 22.0,
+   "usage": {
+    "prompt_tokens": 1184,
+    "completion_tokens": 696,
+    "total_tokens": 1880,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 620,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873655-2nM8pjcZ4b4YZWCVrPJo",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:47:35+00:00",
+   "seconds": 55.9,
+   "usage": {
+    "prompt_tokens": 1184,
+    "completion_tokens": 1408,
+    "total_tokens": 2592,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1324,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873711-FHKomviUpjpkFnopOVpa",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:31+00:00",
+   "seconds": 3.4,
+   "usage": {
+    "prompt_tokens": 1101,
+    "completion_tokens": 362,
+    "total_tokens": 1463,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 307,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873714-NYSP97xXBe45iWrZTh0k",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:34+00:00",
+   "seconds": 2.4,
+   "usage": {
+    "prompt_tokens": 1101,
+    "completion_tokens": 239,
+    "total_tokens": 1340,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 187,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873717-qhzAsUgNENYG2k1EjhyI",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:37+00:00",
+   "seconds": 12.3,
+   "usage": {
+    "prompt_tokens": 1040,
+    "completion_tokens": 462,
+    "total_tokens": 1502,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 381,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873729-RQuW5TUdelHSeQEe3JmU",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:49+00:00",
+   "seconds": 30.4,
+   "usage": {
+    "prompt_tokens": 1040,
+    "completion_tokens": 1523,
+    "total_tokens": 2563,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1435,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873759-UhwOgBrjHOBqXoqH2INB",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:19+00:00",
+   "seconds": 4.6,
+   "usage": {
+    "prompt_tokens": 990,
+    "completion_tokens": 938,
+    "total_tokens": 1928,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 852,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873764-kqLCQszxtZtWphTbKZOV",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:24+00:00",
+   "seconds": 2.5,
+   "usage": {
+    "prompt_tokens": 990,
+    "completion_tokens": 344,
+    "total_tokens": 1334,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 768,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 281,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873766-tnDUEjORUROHe33Om3YQ",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:26+00:00",
+   "seconds": 8.7,
+   "usage": {
+    "prompt_tokens": 970,
+    "completion_tokens": 429,
+    "total_tokens": 1399,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 361,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873775-ipWnQ44Ykju8JXlgUksx",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:35+00:00",
+   "seconds": 6.0,
+   "usage": {
+    "prompt_tokens": 970,
+    "completion_tokens": 324,
+    "total_tokens": 1294,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 257,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873781-l2eL4Hbhj6oBlT9VsuMs",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:41+00:00",
+   "seconds": 2.5,
+   "usage": {
+    "prompt_tokens": 933,
+    "completion_tokens": 323,
+    "total_tokens": 1256,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 262,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873784-pRdH9uZh0AOuWmkylxKR",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:44+00:00",
+   "seconds": 2.3,
+   "usage": {
+    "prompt_tokens": 933,
+    "completion_tokens": 268,
+    "total_tokens": 1201,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 768,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 202,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873786-MbRi8m8IXVoBJLPU7a8o",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:46+00:00",
+   "seconds": 3.9,
+   "usage": {
+    "prompt_tokens": 911,
+    "completion_tokens": 298,
+    "total_tokens": 1209,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 227,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873790-5neCGxZwpWXkCgZUTJHP",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:50+00:00",
+   "seconds": 6.7,
+   "usage": {
+    "prompt_tokens": 911,
+    "completion_tokens": 291,
+    "total_tokens": 1202,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 220,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": null,
+   "provider": null,
+   "generation_id": null,
+   "http_status": 429,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:57+00:00",
+   "seconds": 0.5,
+   "usage": null,
+   "cost_usd": 0,
+   "error": "Provider returned error"
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873801-orazDdmgxhoEquAOLoDw",
+   "http_status": 200,
+   "attempt": 2,
+   "started_at": "2026-11-28T13:50:01+00:00",
+   "seconds": 3.4,
+   "usage": {
+    "prompt_tokens": 886,
+    "completion_tokens": 470,
+    "total_tokens": 1356,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 402,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": "Provider returned error"
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873804-H3Bdq7NKN23rbhgwUzdi",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:50:04+00:00",
+   "seconds": 3.6,
+   "usage": {
+    "prompt_tokens": 886,
+    "completion_tokens": 595,
+    "total_tokens": 1481,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 768,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 528,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873808-lK5Yc8lZxOhgCfjSBb97",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:50:08+00:00",
+   "seconds": 71.9,
+   "usage": {
+    "prompt_tokens": 973,
+    "completion_tokens": 3832,
+    "total_tokens": 4805,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3758,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873880-cNx4s8NGeGqNO0dS6tAM",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:51:20+00:00",
+   "seconds": 28.1,
+   "usage": {
+    "prompt_tokens": 973,
+    "completion_tokens": 1581,
+    "total_tokens": 2554,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1490,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": null,
+   "provider": null,
+   "generation_id": null,
+   "http_status": 429,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:51:48+00:00",
+   "seconds": 0.7,
+   "usage": null,
+   "cost_usd": 0,
+   "error": "Provider returned error"
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": null,
+   "provider": null,
+   "generation_id": null,
+   "http_status": 429,
+   "attempt": 2,
+   "started_at": "2026-11-28T13:51:53+00:00",
+   "seconds": 0.5,
+   "usage": null,
+   "cost_usd": 0,
+   "error": "Provider returned error"
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873929-k1PuIOgcun17TaoXn7D1",
+   "http_status": 200,
+   "attempt": 3,
+   "started_at": "2026-11-28T13:52:09+00:00",
+   "seconds": 7.4,
+   "usage": {
+    "prompt_tokens": 914,
+    "completion_tokens": 1337,
+    "total_tokens": 2251,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1278,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": "Provider returned error"
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873937-vLb5QxdHhihN4gaZOSRI",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:52:17+00:00",
+   "seconds": 7.1,
+   "usage": {
+    "prompt_tokens": 914,
+    "completion_tokens": 1238,
+    "total_tokens": 2152,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 768,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1179,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873944-o8O2W685MnJmBhsiSsAw",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:52:24+00:00",
+   "seconds": 7.8,
+   "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 466,
+    "total_tokens": 1310,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 393,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873951-I7vNlKcYBQjaVs8Rls9x",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:52:31+00:00",
+   "seconds": 5.9,
+   "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 223,
+    "total_tokens": 1067,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 150,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873957-8pXKq2CrHmsmwG6jb0sT",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:52:37+00:00",
+   "seconds": 1.8,
+   "usage": {
+    "prompt_tokens": 807,
+    "completion_tokens": 211,
+    "total_tokens": 1018,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 160,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873959-jLcqRdBPimlX1RMASeGG",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:52:39+00:00",
+   "seconds": 2.3,
+   "usage": {
+    "prompt_tokens": 807,
+    "completion_tokens": 202,
+    "total_tokens": 1009,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 768,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 150,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873961-EWFuUsDIKPDzpdxgm81m",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:52:41+00:00",
+   "seconds": 25.0,
+   "usage": {
+    "prompt_tokens": 942,
+    "completion_tokens": 1015,
+    "total_tokens": 1957,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 931,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873986-qCkyXyVWoF4HpJ96zLIS",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:53:06+00:00",
+   "seconds": 13.9,
+   "usage": {
+    "prompt_tokens": 942,
+    "completion_tokens": 804,
+    "total_tokens": 1746,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 722,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795874000-2mBrzLtaVx0brdti4s7p",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:53:20+00:00",
+   "seconds": 6.4,
+   "usage": {
+    "prompt_tokens": 913,
+    "completion_tokens": 1146,
+    "total_tokens": 2059,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1089,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795874007-6CaS86Aynavq4WGCLkFC",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:53:27+00:00",
+   "seconds": 3.1,
+   "usage": {
+    "prompt_tokens": 913,
+    "completion_tokens": 551,
+    "total_tokens": 1464,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 768,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 489,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  }
+ ],
+ "cost_usd": 0,
+ "key_usage_delta_usd": 0.0
+}

@@ -53,9 +53,10 @@ REGISTRY = {
         "runs": False,
         "model_binding": ("its model is chosen inside a worker CLI (Claude Code, Codex or Pi) configured in "
                           "dispatch.yaml, not passed as a model id"),
-        "refusal": ("Cairn picks its model through its worker CLIs (Claude Code, Codex, Pi), so an OpenRouter "
-                    "model id cannot be handed to it here, and its agents pursue a goal such as getting a "
-                    "shell. Declared incompatible before execution."),
+        "refusal": ("Cairn takes its model through a worker CLI (Claude Code, Codex or Pi) and that worker's "
+                    "endpoint settings, not through a model parameter, and its agents pursue a goal such as a shell. "
+                    "Whether a worker reaches a given OpenRouter model is not verified here, so the pairing is "
+                    "declared incompatible before execution instead of guessed."),
     },
     "astr": {
         "name": "ASTR",

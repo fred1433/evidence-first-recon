@@ -67,18 +67,16 @@ def run(guard: ScopeGuard, dns_port: int, http_port: int, private_dir: Path, tar
     for e in events:
         module_events[e.get("module")] += 1
         if e["type"] == "FINDING" and e.get("scope_distance") == 0:
-            findings.append(e["data"])
+            findings.append({**(e.get("data_json") or e.get("data") or {}), "_module": e.get("module")})
         elif e["type"] == "DNS_NAME" and e.get("module") == "crt" and e.get("scope_distance", 0) > 0:
-            discovered.add(e["data"].lower())
+            discovered.add(str(e.get("data", "")).lower())
     stderr = (private_dir / "bbot_stderr.txt").read_text() if (private_dir / "bbot_stderr.txt").exists() else ""
-    crt_status = [l.split("status code ")[1][:3] for l in stderr.splitlines() if "crt.sh" in l and "status code" in l]
     result = {
         "returncode": rc,
         "preset_text": PRESET.read_text(),
         "command": ["bbot", "-p", "bbot_preset.yml", "-t", *targets, "-y", "--no-deps", "-om", "json"],
         "findings": findings,
         "ct_names_discovered": len(discovered),
-        "crt_http_errors": crt_status,
         "module_events": {k: v for k, v in module_events.items() if k},
     }
     discovered.clear()  # names are counted, never kept
@@ -90,7 +88,7 @@ def conclusions(result: dict, apex: str) -> list[dict]:
     for f in result["findings"]:
         topic, key = FINDING_TOPICS.get(f.get("name"), ("uncalibrated", ""))
         out.append({
-            "framework": "bbot", "rule_id": "efr_dnsposture", "rule_name": f.get("name", ""),
+            "framework": "bbot", "rule_id": f.get("_module", "bbot"), "rule_name": f.get("name", ""),
             "topic": topic, "framework_severity": f.get("severity", "INFO").lower(),
             "framework_confidence": f.get("confidence", "").lower(), "hosts": [f.get("host", apex)],
             "evidence_keys": [key.format(h=f.get("host", apex))] if key else [],

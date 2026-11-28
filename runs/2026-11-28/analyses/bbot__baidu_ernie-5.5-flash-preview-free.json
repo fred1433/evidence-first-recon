@@ -1,0 +1,193 @@
+{
+ "framework": "bbot",
+ "model": "baidu/ernie-5.5-flash-preview:free",
+ "packet_sha256": "5fad481b68315d6b2150b0e53bc9bf6ffe80b495ec79854414a625b4fcda3db1",
+ "call": {
+  "requested_model": "baidu/ernie-5.5-flash-preview:free",
+  "served_model": "baidu/ernie-5.5-flash-preview:free",
+  "provider": "Baidu",
+  "generation_id": "gen-1795873694-Uoe5ig32hNu3tb0VICUz",
+  "http_status": 200,
+  "attempt": 1,
+  "started_at": "2026-11-28T13:48:14+00:00",
+  "seconds": 8.0,
+  "usage": {
+   "prompt_tokens": 5466,
+   "completion_tokens": 1536,
+   "total_tokens": 7002,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1351,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0,
+  "error": null,
+  "content_sha256": "9f6193092ffe0a662a9ea2c80b9321d0bbc0c07be3b5ee5031ef7c96a6fb5ece"
+ },
+ "attempts": [
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873694-Uoe5ig32hNu3tb0VICUz",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:14+00:00",
+   "seconds": 8.0,
+   "usage": {
+    "prompt_tokens": 5466,
+    "completion_tokens": 1536,
+    "total_tokens": 7002,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1351,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  }
+ ],
+ "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"B1\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"weak_policy\"],\"evidence\":[\"O8\"],\"uncertainty\":\"low\",\"note\":\"The published DMARC policy only asks receivers to monitor.\"},{\"conclusion_id\":\"B2\",\"decision\":\"keep\",\"severity\":\"info\",\"reasons\":[\"weak_policy\"],\"evidence\":[\"O11\"],\"uncertainty\":\"low\",\"note\":\"The sender policy ends with a soft fail rather than hard fail.\"},{\"conclusion_id\":\"B3\",\"decision\":\"keep\",\"severity\":\"info\",\"reasons\":[\"record_absent\"],\"evidence\":[\"O7\"],\"uncertainty\":\"low\",\"note\":\"No certificate authority restriction record is published.\"},{\"conclusion_id\":\"B4\",\"decision\":\"keep\",\"severity\":\"info\",\"reasons\":[\"record_absent\"],\"evidence\":[\"O10\"],\"uncertainty\":\"low\",\"note\":\"The parent zone publishes no delegation signer record.\"}]}",
+ "result": {
+  "parsed": true,
+  "reply_failures": [],
+  "items": {
+   "B1": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "medium"
+    },
+    "checked": {
+     "conclusion_id": "B1",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "weak_policy"
+     ],
+     "evidence": [
+      "O8"
+     ],
+     "uncertainty": "low",
+     "note": "The published DMARC policy only asks receivers to monitor.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS record asks receivers for monitoring only."
+     ]
+    }
+   },
+   "B2": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "B2",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "weak_policy"
+     ],
+     "evidence": [
+      "O11"
+     ],
+     "uncertainty": "low",
+     "note": "The sender policy ends with a soft fail rather than hard fail.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS record asks receivers for monitoring only."
+     ]
+    }
+   },
+   "B3": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "B3",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "record_absent"
+     ],
+     "evidence": [
+      "O7"
+     ],
+     "uncertainty": "low",
+     "note": "No certificate authority restriction record is published.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS answer has no CAA record."
+     ]
+    }
+   },
+   "B4": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "B4",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "record_absent"
+     ],
+     "evidence": [
+      "O10"
+     ],
+     "uncertainty": "low",
+     "note": "The parent zone publishes no delegation signer record.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS answer has no DS record."
+     ]
+    }
+   }
+  }
+ }
+}

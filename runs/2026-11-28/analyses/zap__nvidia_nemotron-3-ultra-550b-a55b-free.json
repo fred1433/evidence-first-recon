@@ -1,0 +1,332 @@
+{
+ "framework": "zap",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "packet_sha256": "5fad481b68315d6b2150b0e53bc9bf6ffe80b495ec79854414a625b4fcda3db1",
+ "call": {
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "generation_id": "gen-1795873702-yF7WnU1FJeOrMjZ4KKG0",
+  "http_status": 200,
+  "attempt": 1,
+  "started_at": "2026-11-28T13:48:22+00:00",
+  "seconds": 50.0,
+  "usage": {
+   "prompt_tokens": 6749,
+   "completion_tokens": 3542,
+   "total_tokens": 10291,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 4384,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3032,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0,
+  "error": null,
+  "content_sha256": "c79298d2a6038bc65993ed9d9f364386867bc35a81ce1989a55558f3bddcc226"
+ },
+ "attempts": [
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873682-2cP9AfUHJV5Be36cdEa9",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:02+00:00",
+   "seconds": 12.4,
+   "usage": {
+    "prompt_tokens": 6000,
+    "completion_tokens": 826,
+    "total_tokens": 6826,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 579,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873702-yF7WnU1FJeOrMjZ4KKG0",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:22+00:00",
+   "seconds": 50.0,
+   "usage": {
+    "prompt_tokens": 6749,
+    "completion_tokens": 3542,
+    "total_tokens": 10291,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 4384,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 3032,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  }
+ ],
+ "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"Z1\", \"decision\": \"keep\", \"severity\": \"info\", \"reasons\": [\"header_present\"], \"evidence\": [\"O13\", \"O15\"], \"uncertainty\": \"low\", \"note\": \"Cache-Control header present with public, max-age=3600, must-revalidate.\"}, {\"conclusion_id\": \"Z2\", \"decision\": \"keep\", \"severity\": \"medium\", \"reasons\": [\"missing_header\"], \"evidence\": [\"O13\", \"O15\"], \"uncertainty\": \"low\", \"note\": \"Content-Security-Policy header not present in responses.\"}, {\"conclusion_id\": \"Z3\", \"decision\": \"keep\", \"severity\": \"medium\", \"reasons\": [\"header_present\"], \"evidence\": [\"O13\", \"O15\"], \"uncertainty\": \"low\", \"note\": \"Access-Control-Allow-Origin set to * on main pages.\"}, {\"conclusion_id\": \"Z4\", \"decision\": \"keep\", \"severity\": \"low\", \"reasons\": [\"third_party_script\"], \"evidence\": [\"O13\", \"O15\"], \"uncertainty\": \"low\", \"note\": \"Page loads script from static.cloudflareinsights.com.\"}, {\"conclusion_id\": \"Z5\", \"decision\": \"keep\", \"severity\": \"info\", \"reasons\": [\"pattern_match_only\"], \"evidence\": [\"O13\", \"O15\"], \"uncertainty\": \"medium\", \"note\": \"Suspicious comment pattern matched in page content.\"}, {\"conclusion_id\": \"Z6\", \"decision\": \"keep\", \"severity\": \"low\", \"reasons\": [\"missing_header\"], \"evidence\": [\"O13\", \"O15\"], \"uncertainty\": \"low\", \"note\": \"Strict-Transport-Security header not present in responses.\"}, {\"conclusion_id\": \"Z7\", \"decision\": \"keep\", \"severity\": \"medium\", \"reasons\": [\"pattern_match_only\"], \"evidence\": [\"O13\", \"O15\"], \"uncertainty\": \"medium\", \"note\": \"Link tags for external stylesheets lack integrity attributes.\"}]}",
+ "result": {
+  "parsed": true,
+  "reply_failures": [],
+  "items": {
+   "Z1": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "info"
+    },
+    "checked": {
+     "conclusion_id": "Z1",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "header_present"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "low",
+     "note": "",
+     "failures": [
+      "note withheld: note contains a number"
+     ],
+     "note_withheld": true,
+     "reason_texts": [
+      "The cited response carries the cache-control header."
+     ]
+    }
+   },
+   "Z2": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [
+      "severity medium above the calibrated ceiling low: clamped"
+     ],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z2",
+     "decision": "keep",
+     "severity": "medium",
+     "reasons": [
+      "missing_header"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "low",
+     "note": "Content-Security-Policy header not present in responses.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited response has no content-security-policy header."
+     ]
+    }
+   },
+   "Z3": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [
+      "severity medium above the calibrated ceiling info: clamped"
+     ],
+     "ceiling": "info"
+    },
+    "checked": {
+     "conclusion_id": "Z3",
+     "decision": "keep",
+     "severity": "medium",
+     "reasons": [
+      "header_present"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "low",
+     "note": "Access-Control-Allow-Origin set to * on main pages.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited response carries the access-control-allow-origin header."
+     ]
+    }
+   },
+   "Z4": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z4",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "third_party_script"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "low",
+     "note": "",
+     "failures": [
+      "note withheld: note contains a host name or link"
+     ],
+     "note_withheld": true,
+     "reason_texts": [
+      "The cited page loads scripts from another origin."
+     ]
+    }
+   },
+   "Z5": {
+    "final": {
+     "state": "withheld",
+     "decision": null,
+     "severity": null,
+     "flags": [
+      "reason pattern_match_only cannot support decision keep"
+     ],
+     "ceiling": "info"
+    },
+    "checked": {
+     "conclusion_id": "Z5",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "pattern_match_only"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "medium",
+     "note": "Suspicious comment pattern matched in page content.",
+     "failures": [
+      "reason pattern_match_only cannot support decision keep"
+     ],
+     "note_withheld": false,
+     "reason_texts": [
+      "The rule matched a word in page text; no exposure is shown."
+     ]
+    }
+   },
+   "Z6": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z6",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "missing_header"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "low",
+     "note": "Strict-Transport-Security header not present in responses.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited response has no strict-transport-security header."
+     ]
+    }
+   },
+   "Z7": {
+    "final": {
+     "state": "withheld",
+     "decision": null,
+     "severity": null,
+     "flags": [
+      "reason pattern_match_only cannot support decision keep"
+     ],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z7",
+     "decision": "keep",
+     "severity": "medium",
+     "reasons": [
+      "pattern_match_only"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "medium",
+     "note": "Link tags for external stylesheets lack integrity attributes.",
+     "failures": [
+      "reason pattern_match_only cannot support decision keep"
+     ],
+     "note_withheld": false,
+     "reason_texts": [
+      "The rule matched a word in page text; no exposure is shown."
+     ]
+    }
+   }
+  }
+ }
+}

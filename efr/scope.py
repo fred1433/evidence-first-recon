@@ -71,6 +71,9 @@ class ScopeGuard:
     _lock: threading.Lock = field(default_factory=threading.Lock)
     _sem: threading.Semaphore = field(default_factory=lambda: threading.Semaphore(MAX_CONCURRENCY))
     dns_answers: list = field(default_factory=list)
+    # distinct refused names, kept only as salted digests so they can be counted, never read
+    refused_name_digests: dict = field(default_factory=dict)
+    _salt: bytes = field(default_factory=lambda: __import__("os").urandom(16))
 
     # ---- policy -------------------------------------------------------
     def classify(self, channel: str, host: str, port: int | None = None) -> tuple[str, str]:
@@ -99,6 +102,11 @@ class ScopeGuard:
         with self._lock:
             if decision == "allowed" and self._count(chan) >= self.caps.get(chan, 0):
                 decision, reason = "refused", f"cap of {self.caps.get(chan, 0)} {chan} requests reached"
+            if decision != "allowed":
+                apex = self.targets[0] if self.targets else ""
+                under = host.endswith("." + apex) if apex else False
+                d = hashlib.sha256(self._salt + host.encode()).hexdigest()
+                self.refused_name_digests.setdefault((self.phase, channel, under), set()).add(d)
             shown = host if decision == "allowed" else WITHHELD
             shown_detail = detail if decision == "allowed" else ""
             dest = f"{shown}:{port}" if (port and decision == "allowed") else shown
@@ -115,8 +123,11 @@ class ScopeGuard:
         by = {}
         for e in allowed:
             by[e.channel] = by.get(e.channel, 0) + 1
+        distinct = {f"{p}/{c}/{'under_domain' if u else 'elsewhere'}": len(v)
+                    for (p, c, u), v in sorted(self.refused_name_digests.items())}
         return {
             "outbound_requests": len(allowed),
+            "refused_distinct_names": distinct,
             "by_channel": by,
             "refused": len(refused),
             "active_probes": 0,  # the guard offers no probe beyond DNS query, TLS handshake, HTTP GET

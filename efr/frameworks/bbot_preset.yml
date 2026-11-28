@@ -10,7 +10,7 @@ config:
   scope:
     strict: true          # exact hosts only: subdomains are not in scope
     search_distance: 0    # nothing discovered is searched further
-    report_distance: 1    # discovered names reach the raw output so they can be COUNTED (never published)
+    report_distance: 0
   dns:
     search_distance: 0
     wildcard_disable: true   # no random-subdomain probing

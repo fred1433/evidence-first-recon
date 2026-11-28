@@ -1,0 +1,326 @@
+{
+ "framework": "zap",
+ "model": "baidu/ernie-5.5-flash-preview:free",
+ "packet_sha256": "5fad481b68315d6b2150b0e53bc9bf6ffe80b495ec79854414a625b4fcda3db1",
+ "call": {
+  "requested_model": "baidu/ernie-5.5-flash-preview:free",
+  "served_model": "baidu/ernie-5.5-flash-preview:free",
+  "provider": "Baidu",
+  "generation_id": "gen-1795873752-tajQ4Lrv059BY4MHyRxJ",
+  "http_status": 200,
+  "attempt": 1,
+  "started_at": "2026-11-28T13:49:12+00:00",
+  "seconds": 28.3,
+  "usage": {
+   "prompt_tokens": 6121,
+   "completion_tokens": 5803,
+   "total_tokens": 11924,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5436,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0,
+  "error": null,
+  "content_sha256": "9913c341db54d69ec346db04ee7c49166346d5be79e3ec7e02b5bb6ab2916160"
+ },
+ "attempts": [
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873694-Uoe5ig32hNu3tb0VICUz",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:14+00:00",
+   "seconds": 8.0,
+   "usage": {
+    "prompt_tokens": 5466,
+    "completion_tokens": 1536,
+    "total_tokens": 7002,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1351,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  },
+  {
+   "requested_model": "baidu/ernie-5.5-flash-preview:free",
+   "served_model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "generation_id": "gen-1795873752-tajQ4Lrv059BY4MHyRxJ",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:49:12+00:00",
+   "seconds": 28.3,
+   "usage": {
+    "prompt_tokens": 6121,
+    "completion_tokens": 5803,
+    "total_tokens": 11924,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5436,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  }
+ ],
+ "raw_reply": "{\"interpretations\":[{\"conclusion_id\":\"Z1\",\"decision\":\"keep\",\"severity\":\"info\",\"reasons\":[\"header_present\"],\"evidence\":[\"O13\",\"O15\"],\"uncertainty\":\"low\",\"note\":\"Caching directives are present on a public static page.\"},{\"conclusion_id\":\"Z2\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"missing_header\"],\"evidence\":[\"O13\",\"O15\",\"O17\"],\"uncertainty\":\"low\",\"note\":\"No content security policy is served on the observed pages.\"},{\"conclusion_id\":\"Z3\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"static_public_page\"],\"evidence\":[\"O13\",\"O14\",\"O15\",\"O16\"],\"uncertainty\":\"low\",\"note\":\"Wildcard cross-origin access appears only on public static content.\"},{\"conclusion_id\":\"Z4\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"third_party_script\"],\"evidence\":[\"O13\",\"O14\",\"O15\",\"O16\"],\"uncertainty\":\"low\",\"note\":\"A third-party script is loaded from another origin.\"},{\"conclusion_id\":\"Z5\",\"decision\":\"reject\",\"severity\":\"none\",\"reasons\":[\"pattern_match_only\"],\"evidence\":[\"O13\",\"O14\",\"O15\",\"O16\"],\"uncertainty\":\"medium\",\"note\":\"The alert appears to be a text match without demonstrated disclosure.\"},{\"conclusion_id\":\"Z6\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"missing_header\"],\"evidence\":[\"O13\",\"O15\",\"O17\"],\"uncertainty\":\"low\",\"note\":\"No strict transport security header is served.\"},{\"conclusion_id\":\"Z7\",\"decision\":\"keep\",\"severity\":\"low\",\"reasons\":[\"third_party_script\"],\"evidence\":[\"O13\",\"O14\",\"O15\",\"O16\"],\"uncertainty\":\"low\",\"note\":\"External resources lack integrity attributes.\"}]}",
+ "result": {
+  "parsed": true,
+  "reply_failures": [],
+  "items": {
+   "Z1": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "info"
+    },
+    "checked": {
+     "conclusion_id": "Z1",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "header_present"
+     ],
+     "evidence": [
+      "O13",
+      "O15"
+     ],
+     "uncertainty": "low",
+     "note": "Caching directives are present on a public static page.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited response carries the cache-control header."
+     ]
+    }
+   },
+   "Z2": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z2",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "missing_header"
+     ],
+     "evidence": [
+      "O13",
+      "O15",
+      "O17"
+     ],
+     "uncertainty": "low",
+     "note": "No content security policy is served on the observed pages.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited response has no content-security-policy header."
+     ]
+    }
+   },
+   "Z3": {
+    "final": {
+     "state": "accepted",
+     "decision": "reject",
+     "severity": "none",
+     "flags": [],
+     "ceiling": "info"
+    },
+    "checked": {
+     "conclusion_id": "Z3",
+     "decision": "reject",
+     "severity": "none",
+     "reasons": [
+      "static_public_page"
+     ],
+     "evidence": [
+      "O13",
+      "O14",
+      "O15",
+      "O16"
+     ],
+     "uncertainty": "low",
+     "note": "Wildcard cross-origin access appears only on public static content.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited page has no form, no login field and sets no cookie."
+     ]
+    }
+   },
+   "Z4": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z4",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "third_party_script"
+     ],
+     "evidence": [
+      "O13",
+      "O14",
+      "O15",
+      "O16"
+     ],
+     "uncertainty": "low",
+     "note": "A third-party script is loaded from another origin.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited page loads scripts from another origin."
+     ]
+    }
+   },
+   "Z5": {
+    "final": {
+     "state": "accepted",
+     "decision": "reject",
+     "severity": "none",
+     "flags": [],
+     "ceiling": "info"
+    },
+    "checked": {
+     "conclusion_id": "Z5",
+     "decision": "reject",
+     "severity": "none",
+     "reasons": [
+      "pattern_match_only"
+     ],
+     "evidence": [
+      "O13",
+      "O14",
+      "O15",
+      "O16"
+     ],
+     "uncertainty": "medium",
+     "note": "The alert appears to be a text match without demonstrated disclosure.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The rule matched a word in page text; no exposure is shown."
+     ]
+    }
+   },
+   "Z6": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z6",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "missing_header"
+     ],
+     "evidence": [
+      "O13",
+      "O15",
+      "O17"
+     ],
+     "uncertainty": "low",
+     "note": "No strict transport security header is served.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited response has no strict-transport-security header."
+     ]
+    }
+   },
+   "Z7": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "Z7",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "third_party_script"
+     ],
+     "evidence": [
+      "O13",
+      "O14",
+      "O15",
+      "O16"
+     ],
+     "uncertainty": "low",
+     "note": "External resources lack integrity attributes.",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited page loads scripts from another origin."
+     ]
+    }
+   }
+  }
+ }
+}

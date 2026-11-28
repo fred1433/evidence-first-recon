@@ -62,6 +62,8 @@ def _zap_obs(zap: dict, hosts) -> tuple[list[dict], dict]:
     ctx_done = set()
     for m in zap["messages"]:
         req_line = m["requestHeader"].split("\r\n", 1)[0]
+        if not req_line.startswith("GET ") or str(m.get("type")) != "1" or m["responseHeader"].startswith("HTTP/1.0 0"):
+            continue  # ZAP also lists site-tree nodes (type 0, never sent, no response); only proxied GETs are evidence
         url = req_line.split(" ")[1] if " " in req_line else ""
         host = url.split("/")[2].split(":")[0] if "//" in url else ""
         status_line, headers, cookies = zap_adapter.parse_headers(m["responseHeader"])
@@ -104,16 +106,27 @@ def collect(out_dir: Path, hosts: tuple) -> dict:
     finished = utcnow()
 
     raw_obs = _dns_obs([a for a in guard.dns_answers if a["phase"] == "bbot"])
-    crt_failed = bool(bbot["crt_http_errors"]) and bbot["ct_names_discovered"] == 0
+    # what crt.sh answered BBOT, read from the guard's own log (status line of each relayed request)
+    crt_status = [m.group(1) for e in guard.entries if e.phase == "bbot" and e.channel == "passive"
+                  for m in [re.search(r"HTTP/1\.[01] (\d{3})", e.result)] if m]
+    bbot["crt_http_errors"] = [c for c in crt_status if c != "200"]
+    bbot["crt_http_statuses"] = crt_status
+    crt_failed = "200" not in crt_status
+    refused = guard.summary()["refused_distinct_names"]
+    tried = refused.get("bbot/dns/under_domain", 0)
+    lookups = sum(1 for e in guard.entries if e.phase == "bbot" and e.channel == "dns" and e.decision == "refused")
     raw_obs.append({
         "key": "ct:names", "kind": "ct.name_count", "host": apex, "observed_at": finished, "source": "bbot",
-        "upstream": "crt.sh", "request": f"BBOT module crt: GET https://crt.sh/?q=%.{apex}&output=json",
-        "extract": (f"crt.sh answered HTTP {', '.join(bbot['crt_http_errors'])}; no names received" if crt_failed else
-                    f"{bbot['ct_names_discovered']} distinct names under {apex} appear in CT logs.\n"
-                    f"Names withheld: they are client work. None was resolved, contacted or added to scope."),
-        "fields": {"count": None if crt_failed else bbot["ct_names_discovered"], "http_errors": bbot["crt_http_errors"]},
-        "sha256": hashlib.sha256(str(bbot["ct_names_discovered"]).encode()).hexdigest(),
+        "upstream": "crt.sh", "request": f"BBOT module crt: GET https://crt.sh/?q=%25.{apex}&output=json",
+        "extract": (f"crt.sh answered BBOT with HTTP {', '.join(crt_status) or 'nothing'}; no names received" if crt_failed else
+                    f"crt.sh answered BBOT with HTTP {', '.join(crt_status)}.\n"
+                    f"BBOT then asked to resolve {tried} distinct names under {apex} ({lookups} DNS lookups).\n"
+                    f"ScopeGuard refused every one: none was sent. Names withheld: they are client work."),
+        "fields": {"names_bbot_tried_to_resolve": None if crt_failed else tried, "lookups_refused": lookups,
+                   "crt_http_statuses": crt_status},
+        "sha256": hashlib.sha256(f"{tried}:{lookups}".encode()).hexdigest(),
         "status": "collection_failed" if crt_failed else "observed"})
+    bbot["ct_names_discovered"] = tried
     zobs, url_to_key = _zap_obs(zap, hosts)
     raw_obs += zobs + probe_obs
 
@@ -142,7 +155,8 @@ def collect(out_dir: Path, hosts: tuple) -> dict:
         "frameworks": {
             "bbot": {**{k: REGISTRY["bbot"][k] for k in ("repo", "version", "mode")}, "returncode": bbot["returncode"],
                      "preset": bbot["preset_text"], "command": bbot["command"], "module_events": bbot["module_events"],
-                     "ct_names_discovered": bbot["ct_names_discovered"], "crt_http_errors": bbot["crt_http_errors"]},
+                     "ct_names_discovered": bbot["ct_names_discovered"], "crt_http_errors": bbot["crt_http_errors"],
+                     "crt_http_statuses": crt_status},
             "zap": {**{k: REGISTRY["zap"][k] for k in ("repo", "version", "mode")}, "status": zap.get("status"),
                     "zap_version": zap.get("zap_version"), "mode_reported": zap.get("mode"),
                     "passive_rules_enabled": zap.get("passive_rules_enabled"), "fetches": zap.get("fetches", []),

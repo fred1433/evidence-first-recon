@@ -65,7 +65,7 @@ class Conclusion:
 REASONS = {
     # reason code: (decisions it can support, what the code writes when it is shown)
     "missing_header": (("keep",), "The cited response has no {header} header."),
-    "header_present": (("reject",), "The cited response does carry the {header} header."),
+    "header_present": (("keep", "reject"), "The cited response carries the {header} header."),
     "static_public_page": (("keep", "reject"), "The cited page has no form, no login field and sets no cookie."),
     "record_absent": (("keep",), "The cited DNS answer has no {qtype} record."),
     "weak_policy": (("keep",), "The cited DNS record asks receivers for monitoring only."),
@@ -98,6 +98,21 @@ NOTE_MAX = 240
 _DIGIT = re.compile(r"\d")
 _HOSTLIKE = re.compile(r"\b[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\b", re.I)
 _CVE = re.compile(r"\bcve\b", re.I)
+# Acronyms of the trade may stay; any other capitalised word after the first one of a sentence is
+# treated as a proper name (a vendor, a person, a product) and withholds the note.
+ACRONYMS = {"CSP", "HSTS", "DNS", "TLS", "DMARC", "SPF", "CAA", "DNSSEC", "DS", "HTTP", "HTTPS", "CORS", "SRI",
+            "CT", "IP", "JSON", "HTML", "URL", "TXT", "MX", "CA", "JS", "XSS", "MTA-STS"}
+_WORD = re.compile(r"[A-Za-z][A-Za-z-]*")
+
+
+def _proper_names(note: str) -> list[str]:
+    names = []
+    for sentence in re.split(r"(?<=[.!?;:])\s+", note.strip()):
+        words = _WORD.findall(sentence)
+        for w in words[1:]:
+            if w[0].isupper() and w.strip("-") not in ACRONYMS:
+                names.append(w)
+    return names
 
 
 def note_problems(note: str) -> list[str]:
@@ -111,6 +126,8 @@ def note_problems(note: str) -> list[str]:
         probs.append("note contains a host name or link")
     if _CVE.search(note):
         probs.append("note cites a CVE")
+    if _proper_names(note):
+        probs.append("note contains a name")
     return probs
 
 

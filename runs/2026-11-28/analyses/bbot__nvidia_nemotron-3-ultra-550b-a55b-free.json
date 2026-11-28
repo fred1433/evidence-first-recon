@@ -1,0 +1,193 @@
+{
+ "framework": "bbot",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "packet_sha256": "5fad481b68315d6b2150b0e53bc9bf6ffe80b495ec79854414a625b4fcda3db1",
+ "call": {
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "generation_id": "gen-1795873682-2cP9AfUHJV5Be36cdEa9",
+  "http_status": 200,
+  "attempt": 1,
+  "started_at": "2026-11-28T13:48:02+00:00",
+  "seconds": 12.4,
+  "usage": {
+   "prompt_tokens": 6000,
+   "completion_tokens": 826,
+   "total_tokens": 6826,
+   "cost": 0,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 579,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0,
+  "error": null,
+  "content_sha256": "4ce3bcbe9b9ce46d41845598a8358d40eaed9541ce3e97f591a2c29c55faf52b"
+ },
+ "attempts": [
+  {
+   "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "Nvidia",
+   "generation_id": "gen-1795873682-2cP9AfUHJV5Be36cdEa9",
+   "http_status": 200,
+   "attempt": 1,
+   "started_at": "2026-11-28T13:48:02+00:00",
+   "seconds": 12.4,
+   "usage": {
+    "prompt_tokens": 6000,
+    "completion_tokens": 826,
+    "total_tokens": 6826,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 579,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "cost_usd": 0,
+   "error": null
+  }
+ ],
+ "raw_reply": "{\"interpretations\": [{\"conclusion_id\": \"B1\", \"decision\": \"keep\", \"severity\": \"low\", \"reasons\": [\"weak_policy\"], \"evidence\": [\"O8\"], \"uncertainty\": \"low\", \"note\": \"DMARC policy set to none\"}, {\"conclusion_id\": \"B2\", \"decision\": \"keep\", \"severity\": \"info\", \"reasons\": [\"weak_policy\"], \"evidence\": [\"O11\"], \"uncertainty\": \"low\", \"note\": \"SPF record uses softfail\"}, {\"conclusion_id\": \"B3\", \"decision\": \"keep\", \"severity\": \"info\", \"reasons\": [\"record_absent\"], \"evidence\": [\"O7\"], \"uncertainty\": \"low\", \"note\": \"No CAA record found\"}, {\"conclusion_id\": \"B4\", \"decision\": \"keep\", \"severity\": \"info\", \"reasons\": [\"record_absent\"], \"evidence\": [\"O10\"], \"uncertainty\": \"low\", \"note\": \"No DS record found\"}]}",
+ "result": {
+  "parsed": true,
+  "reply_failures": [],
+  "items": {
+   "B1": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "low",
+     "flags": [],
+     "ceiling": "medium"
+    },
+    "checked": {
+     "conclusion_id": "B1",
+     "decision": "keep",
+     "severity": "low",
+     "reasons": [
+      "weak_policy"
+     ],
+     "evidence": [
+      "O8"
+     ],
+     "uncertainty": "low",
+     "note": "DMARC policy set to none",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS record asks receivers for monitoring only."
+     ]
+    }
+   },
+   "B2": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "B2",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "weak_policy"
+     ],
+     "evidence": [
+      "O11"
+     ],
+     "uncertainty": "low",
+     "note": "SPF record uses softfail",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS record asks receivers for monitoring only."
+     ]
+    }
+   },
+   "B3": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "B3",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "record_absent"
+     ],
+     "evidence": [
+      "O7"
+     ],
+     "uncertainty": "low",
+     "note": "No CAA record found",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS answer has no CAA record."
+     ]
+    }
+   },
+   "B4": {
+    "final": {
+     "state": "accepted",
+     "decision": "keep",
+     "severity": "info",
+     "flags": [],
+     "ceiling": "low"
+    },
+    "checked": {
+     "conclusion_id": "B4",
+     "decision": "keep",
+     "severity": "info",
+     "reasons": [
+      "record_absent"
+     ],
+     "evidence": [
+      "O10"
+     ],
+     "uncertainty": "low",
+     "note": "No DS record found",
+     "failures": [],
+     "note_withheld": false,
+     "reason_texts": [
+      "The cited DNS answer has no DS record."
+     ]
+    }
+   }
+  }
+ }
+}

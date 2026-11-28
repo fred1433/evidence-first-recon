@@ -27,9 +27,9 @@ TOPICS = {
     "clickjacking_header_missing": {"label": "No anti-clickjacking header", "static": "low", "dynamic": "medium", "header": "x-frame-options"},
     "sri_missing": {"label": "Third-party script without integrity attribute", "static": "low", "dynamic": "medium"},
     "cross_domain_script": {"label": "Script loaded from another domain", "static": "low", "dynamic": "low"},
-    "cors_wildcard": {"label": "Access-Control-Allow-Origin set to *", "static": "info", "dynamic": "medium", "header": "access-control-allow-origin"},
+    "cors_wildcard": {"label": "Access-Control-Allow-Origin set to *", "static": "info", "dynamic": "medium", "header": "access-control-allow-origin", "header_mode": "value"},
     "suspicious_comments": {"label": "Words in page source that look like comments", "static": "info", "dynamic": "info"},
-    "cache_control": {"label": "Cache-Control directives to re-examine", "static": "info", "dynamic": "info"},
+    "cache_control": {"label": "Cache-Control directives to re-examine", "static": "info", "dynamic": "info", "header": "cache-control", "header_mode": "value"},
     "ct_expired_certificate": {"label": "Expired certificate listed in CT", "static": "high", "dynamic": "high"},
     "shared_ip_neighbor": {"label": "Shares an IP with a flagged service", "static": "none", "dynamic": "none"},
 }
@@ -59,7 +59,7 @@ def _hdr(o: Observation, name: str) -> bool:
     return name in (o.fields.get("headers") or {})
 
 
-def check_reason(reason: str, cited: list[Observation], c: Conclusion) -> str | None:
+def check_reason(reason: str, cited: list[Observation], c: Conclusion, decision: str = "") -> str | None:
     """Return None if the cited evidence supports the reason, else what is wrong."""
     t = topic(c.topic)
     http = [o for o in cited if o.kind == "http.response"]
@@ -69,6 +69,13 @@ def check_reason(reason: str, cited: list[Observation], c: Conclusion) -> str | 
             return f"{reason} does not apply to this topic"
         if not http:
             return "no HTTP response cited"
+        mode = t.get("header_mode", "absence")
+        if reason == "missing_header" and mode == "value":
+            return "this rule is about a header's value, not its absence"
+        if reason == "header_present" and decision == "keep" and mode == "absence":
+            return "the rule is about a missing header; a present header cannot support keeping it"
+        if reason == "header_present" and decision == "reject" and mode == "value":
+            return "the rule is about this header's value; its presence cannot support rejecting it"
         has = [_hdr(o, h) for o in http]
         if reason == "missing_header" and any(has):
             return "a cited response carries the header"
@@ -177,7 +184,7 @@ def validate_interpretations(payload: dict, conclusions: list[Conclusion],
             if it.decision in DECISIONS and it.decision not in REASONS[r][0]:
                 f.append(f"reason {r} cannot support decision {it.decision}")
                 continue
-            why = check_reason(r, cited, c)
+            why = check_reason(r, cited, c, it.decision)
             if why:
                 f.append(f"{r}: {why}")
         if it.note:

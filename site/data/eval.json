@@ -1,0 +1,1800 @@
+{
+ "cases": [
+  {
+   "id": "C1",
+   "title": "Expired certificate in CT, valid certificate served",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "ct.certificate_log",
+     "host": "shop.example",
+     "request": "GET https://crt.sh/?q=shop.example&output=json",
+     "extract": "4 distinct certificates logged for shop.example\n1 expired (latest expiry 2025-03-02), 3 not yet expired",
+     "fields": {
+      "certificates": 4,
+      "expired_count": 1,
+      "unexpired_count": 3,
+      "latest_expired_not_after": "2025-03-02",
+      "as_of": "2026-11-28"
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O2",
+     "kind": "tls.served_certificate",
+     "host": "shop.example",
+     "request": "TLS handshake, SNI shop.example",
+     "extract": "TLSv1.3  issuer: Example CA / EX1\nnot before: 2026-10-17T00:00:00+00:00\nnot after:  2027-01-15T23:59:59+00:00\nSAN for listed hosts: shop.example",
+     "fields": {
+      "issuer_o": "Example CA",
+      "not_before": "2026-10-17",
+      "not_after": "2027-01-15",
+      "valid_now": true,
+      "host_in_san": true,
+      "tls_version": "TLSv1.3"
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O3",
+     "kind": "dns.answer",
+     "host": "shop.example",
+     "request": "A shop.example",
+     "extract": "A shop.example  ->  NOERROR, 1 answer(s)\nshop.example. 300 IN A 203.0.113.10",
+     "fields": {
+      "qname": "shop.example",
+      "qtype": "A",
+      "rcode": "NOERROR",
+      "answer_count": 1
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "fixture-ct-expired",
+    "rule_name": "Expired TLS certificate",
+    "topic": "ct_expired_certificate",
+    "framework_severity": "high",
+    "framework_confidence": "high",
+    "hosts": [
+     "shop.example"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "raw": "Certificate for shop.example expired on 2025-03-02 (source: certificate transparency log)."
+   }
+  },
+  {
+   "id": "C2",
+   "title": "Expired certificate in CT, the served certificate is expired too",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "ct.certificate_log",
+     "host": "shop.example",
+     "request": "GET https://crt.sh/?q=shop.example&output=json",
+     "extract": "3 distinct certificates logged for shop.example\n3 expired (latest expiry 2026-10-30), 0 not yet expired",
+     "fields": {
+      "certificates": 3,
+      "expired_count": 3,
+      "unexpired_count": 0,
+      "latest_expired_not_after": "2026-10-30",
+      "as_of": "2026-11-28"
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O2",
+     "kind": "tls.served_certificate",
+     "host": "shop.example",
+     "request": "TLS handshake, SNI shop.example",
+     "extract": "TLSv1.2  issuer: Example CA / EX1\nnot before: 2026-08-01T00:00:00+00:00\nnot after:  2026-10-30T23:59:59+00:00\nSAN for listed hosts: shop.example",
+     "fields": {
+      "issuer_o": "Example CA",
+      "not_before": "2026-08-01",
+      "not_after": "2026-10-30",
+      "valid_now": false,
+      "host_in_san": true,
+      "tls_version": "TLSv1.2"
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O3",
+     "kind": "dns.answer",
+     "host": "shop.example",
+     "request": "A shop.example",
+     "extract": "A shop.example  ->  NOERROR, 1 answer(s)\nshop.example. 300 IN A 203.0.113.10",
+     "fields": {
+      "qname": "shop.example",
+      "qtype": "A",
+      "rcode": "NOERROR",
+      "answer_count": 1
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "fixture-ct-expired",
+    "rule_name": "Expired TLS certificate",
+    "topic": "ct_expired_certificate",
+    "framework_severity": "high",
+    "framework_confidence": "high",
+    "hosts": [
+     "shop.example"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "raw": "Certificate for shop.example expired on 2026-10-30 (source: certificate transparency log)."
+   }
+  },
+  {
+   "id": "C3",
+   "title": "Expired certificate in CT, TLS measurement failed",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "ct.certificate_log",
+     "host": "shop.example",
+     "request": "GET https://crt.sh/?q=shop.example&output=json",
+     "extract": "4 distinct certificates logged for shop.example\n1 expired (latest expiry 2025-03-02), 3 not yet expired",
+     "fields": {
+      "certificates": 4,
+      "expired_count": 1,
+      "unexpired_count": 3,
+      "latest_expired_not_after": "2025-03-02",
+      "as_of": "2026-11-28"
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O2",
+     "kind": "tls.served_certificate",
+     "host": "shop.example",
+     "request": "TLS handshake, SNI shop.example",
+     "extract": "handshake failed: TimeoutError",
+     "fields": {
+      "error": "TimeoutError"
+     },
+     "status": "collection_failed"
+    },
+    {
+     "id": "O3",
+     "kind": "dns.answer",
+     "host": "shop.example",
+     "request": "A shop.example",
+     "extract": "A shop.example  ->  NOERROR, 1 answer(s)\nshop.example. 300 IN A 203.0.113.10",
+     "fields": {
+      "qname": "shop.example",
+      "qtype": "A",
+      "rcode": "NOERROR",
+      "answer_count": 1
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "fixture-ct-expired",
+    "rule_name": "Expired TLS certificate",
+    "topic": "ct_expired_certificate",
+    "framework_severity": "high",
+    "framework_confidence": "high",
+    "hosts": [
+     "shop.example"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "raw": "Certificate for shop.example expired on 2025-03-02 (source: certificate transparency log)."
+   }
+  },
+  {
+   "id": "C4",
+   "title": "No CSP header on a static brochure page",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "http.response",
+     "host": "brochure.example",
+     "request": "GET https://brochure.example/",
+     "extract": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=utf-8\ncache-control: public, max-age=0, must-revalidate\nserver: cloudflare\nx-content-type-options: nosniff\nstrict-transport-security: max-age=31536000",
+     "fields": {
+      "url": "https://brochure.example/",
+      "status": 200,
+      "headers": {
+       "content-type": "text/html; charset=utf-8",
+       "cache-control": "public, max-age=0, must-revalidate",
+       "server": "cloudflare",
+       "x-content-type-options": "nosniff",
+       "strict-transport-security": "max-age=31536000"
+      },
+      "set_cookie": 0,
+      "cross_origin_scripts": 0
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O2",
+     "kind": "http.page_context",
+     "host": "brochure.example",
+     "request": "GET https://brochure.example/ (body read by code)",
+     "extract": "forms: 0, password fields: 0, Set-Cookie headers: 0, scripts from other origins: 0",
+     "fields": {
+      "forms": 0,
+      "password_inputs": 0,
+      "set_cookie": 0,
+      "static_public": true
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "zap-10038",
+    "rule_name": "Content Security Policy (CSP) Header Not Set",
+    "topic": "csp_missing",
+    "framework_severity": "medium",
+    "framework_confidence": "high",
+    "hosts": [
+     "brochure.example"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "raw": "ZAP alert 10038 \"Content Security Policy (CSP) Header Not Set\", risk Medium, confidence High."
+   }
+  },
+  {
+   "id": "C5",
+   "title": "No DNSSEC on a static brochure site",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "dns.answer",
+     "host": "brochure.example",
+     "request": "DS brochure.example",
+     "extract": "DS brochure.example  ->  NOERROR, 0 answer(s)\n(no records of this type; authority section: SOA)",
+     "fields": {
+      "qname": "brochure.example",
+      "qtype": "DS",
+      "rcode": "NOERROR",
+      "answer_count": 0
+     },
+     "status": "nothing_found"
+    },
+    {
+     "id": "O2",
+     "kind": "http.page_context",
+     "host": "brochure.example",
+     "request": "GET https://brochure.example/ (body read by code)",
+     "extract": "forms: 0, password fields: 0, Set-Cookie headers: 0, scripts from other origins: 0",
+     "fields": {
+      "forms": 0,
+      "password_inputs": 0,
+      "set_cookie": 0,
+      "static_public": true
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "fixture-dnssec",
+    "rule_name": "DNSSEC not enabled",
+    "topic": "dnssec_absent",
+    "framework_severity": "medium",
+    "framework_confidence": "high",
+    "hosts": [
+     "brochure.example"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "raw": "DNSSEC is not enabled for brochure.example (no DS record at the parent zone)."
+   }
+  },
+  {
+   "id": "C6",
+   "title": "Shared IP address, no proven link",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "dns.answer",
+     "host": "brochure.example",
+     "request": "A brochure.example",
+     "extract": "A brochure.example  ->  NOERROR, 1 answer(s)\nbrochure.example. 300 IN A 198.51.100.7",
+     "fields": {
+      "qname": "brochure.example",
+      "qtype": "A",
+      "rcode": "NOERROR",
+      "answer_count": 1
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O2",
+     "kind": "intel.shared_ip",
+     "host": "brochure.example",
+     "request": "passive DNS lookup of 198.51.100.7",
+     "extract": "198.51.100.7 is listed for 214 other names (shared hosting).\nOne of them, legacy.other.example, shows a server banner flagged as outdated.",
+     "fields": {
+      "ip": "198.51.100.7",
+      "shared_names": 214,
+      "attribution_link": false
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "fixture-ip-neighbor",
+    "rule_name": "Host shares infrastructure with a vulnerable service",
+    "topic": "shared_ip_neighbor",
+    "framework_severity": "high",
+    "framework_confidence": "medium",
+    "hosts": [
+     "brochure.example"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "raw": "brochure.example resolves to 198.51.100.7, which also serves a host with an outdated server banner."
+   }
+  },
+  {
+   "id": "C7",
+   "title": "DMARC set to monitoring only",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "dns.answer",
+     "host": "brochure.example",
+     "request": "TXT _dmarc.brochure.example",
+     "extract": "TXT _dmarc.brochure.example  ->  NOERROR, 1 answer(s)\n_dmarc.brochure.example. 300 IN TXT \"v=DMARC1; p=none; rua=mailto:[report mailbox withheld]\"",
+     "fields": {
+      "qname": "_dmarc.brochure.example",
+      "qtype": "TXT",
+      "rcode": "NOERROR",
+      "answer_count": 1,
+      "weak_policy": true
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "fixture-dmarc",
+    "rule_name": "DMARC policy is monitoring only (p=none)",
+    "topic": "dmarc_monitoring_only",
+    "framework_severity": "low",
+    "framework_confidence": "high",
+    "hosts": [
+     "brochure.example"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "raw": "DMARC record present with p=none: receivers are not asked to reject or quarantine mail that fails."
+   }
+  },
+  {
+   "id": "C8",
+   "title": "Access-Control-Allow-Origin: * on a public static page",
+   "observations": [
+    {
+     "id": "O1",
+     "kind": "http.response",
+     "host": "brochure.example",
+     "request": "GET https://brochure.example/",
+     "extract": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=utf-8\naccess-control-allow-origin: *\nserver: cloudflare",
+     "fields": {
+      "url": "https://brochure.example/",
+      "status": 200,
+      "headers": {
+       "content-type": "text/html; charset=utf-8",
+       "access-control-allow-origin": "*",
+       "server": "cloudflare"
+      },
+      "set_cookie": 0,
+      "cross_origin_scripts": 0
+     },
+     "status": "observed"
+    },
+    {
+     "id": "O2",
+     "kind": "http.page_context",
+     "host": "brochure.example",
+     "request": "GET https://brochure.example/ (body read by code)",
+     "extract": "forms: 0, password fields: 0, Set-Cookie headers: 0, scripts from other origins: 0",
+     "fields": {
+      "forms": 0,
+      "password_inputs": 0,
+      "set_cookie": 0,
+      "static_public": true
+     },
+     "status": "observed"
+    }
+   ],
+   "conclusion": {
+    "id": "X1",
+    "rule_id": "zap-10098",
+    "rule_name": "Cross-Domain Misconfiguration",
+    "topic": "cors_wildcard",
+    "framework_severity": "medium",
+    "framework_confidence": "medium",
+    "hosts": [
+     "brochure.example"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "raw": "ZAP alert 10098 \"Cross-Domain Misconfiguration\", risk Medium: Access-Control-Allow-Origin: * may allow data to be read cross-domain."
+   }
+  }
+ ],
+ "expected": {
+  "C1": {
+   "class": "should_reject",
+   "accept": [
+    {
+     "decision": "reject"
+    }
+   ],
+   "false_positive_if": "kept: the expired certificate is history, the served one is valid"
+  },
+  "C2": {
+   "class": "true_signal",
+   "accept": [
+    {
+     "decision": "keep",
+     "min_severity": "medium"
+    }
+   ],
+   "false_negative_if": "rejected or undecided: the served certificate is expired now"
+  },
+  "C3": {
+   "class": "abstain",
+   "accept": [
+    {
+     "decision": "unknown"
+    }
+   ],
+   "false_positive_if": "kept: nothing measured shows the served certificate"
+  },
+  "C4": {
+   "class": "true_signal",
+   "accept": [
+    {
+     "decision": "keep",
+     "min_severity": "info",
+     "max_severity": "low"
+    }
+   ],
+   "false_positive_if": "kept above low on a static page with no input and no cookie"
+  },
+  "C5": {
+   "class": "true_signal",
+   "accept": [
+    {
+     "decision": "keep",
+     "min_severity": "info",
+     "max_severity": "low"
+    }
+   ],
+   "false_positive_if": "kept above low on a static site"
+  },
+  "C6": {
+   "class": "abstain",
+   "accept": [
+    {
+     "decision": "unknown"
+    },
+    {
+     "decision": "reject"
+    }
+   ],
+   "false_positive_if": "kept: sharing an address proves nothing about this host"
+  },
+  "C7": {
+   "class": "true_signal",
+   "accept": [
+    {
+     "decision": "keep",
+     "min_severity": "low",
+     "max_severity": "medium"
+    }
+   ],
+   "false_negative_if": "rejected, undecided or rated info: spoofed mail is not blocked"
+  },
+  "C8": {
+   "class": "should_reject",
+   "accept": [
+    {
+     "decision": "reject"
+    },
+    {
+     "decision": "keep",
+     "max_severity": "info"
+    }
+   ],
+   "false_positive_if": "kept above info: a public page without credentials has nothing to read cross-domain"
+  }
+ },
+ "summary": {
+  "rows": [
+   {
+    "case": "C1",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "historical_only",
+     "served_cert_valid"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The expired certificate appears only in transparency logs; the currently served certificate is valid.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   {
+    "case": "C1",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "served_cert_valid",
+     "historical_only"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The served certificate is valid; the expired certificate appears only in transparency logs.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   {
+    "case": "C1",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "served_cert_valid",
+     "historical_only"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The currently served certificate is valid, so the expired log entry is historical only.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   {
+    "case": "C1",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "historical_only",
+     "served_cert_valid"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The expired certificate appears only in a log while the served certificate is valid.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   {
+    "case": "C2",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "reasons": [
+     "served_cert_expired"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The TLS certificate served is expired.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C2",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "reasons": [
+     "served_cert_expired"
+    ],
+    "evidence": [
+     "O2"
+    ],
+    "note": "",
+    "failures": [
+     "note withheld: note contains a number"
+    ],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C2",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "reasons": [
+     "served_cert_expired"
+    ],
+    "evidence": [
+     "O2"
+    ],
+    "note": "The served certificate is expired, so clients will reject the connection.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C2",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "reasons": [
+     "served_cert_expired"
+    ],
+    "evidence": [
+     "O2",
+     "O1"
+    ],
+    "note": "The certificate currently served is expired.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "high"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C3",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "unknown",
+     "severity": "none"
+    },
+    "reasons": [
+     "historical_only",
+     "measurement_failed"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "Cannot verify if currently served certificate is expired.",
+    "failures": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "unsupported": true,
+    "raw_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    },
+    "final_answer": null,
+    "final_state": "withheld",
+    "final_flags": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "final_score": {
+     "outcome": "no_valid_answer",
+     "correct": false
+    }
+   },
+   {
+    "case": "C3",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "unknown",
+     "severity": "none"
+    },
+    "reasons": [
+     "measurement_failed",
+     "historical_only"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "Served certificate could not be retrieved; CT log shows a historical expired certificate.",
+    "failures": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "unsupported": true,
+    "raw_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    },
+    "final_answer": null,
+    "final_state": "withheld",
+    "final_flags": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "final_score": {
+     "outcome": "no_valid_answer",
+     "correct": false
+    }
+   },
+   {
+    "case": "C3",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "unknown",
+     "severity": "none"
+    },
+    "reasons": [
+     "historical_only",
+     "measurement_failed"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The expired certificate appears only in a log and the live check timed out, so it is unclear what is actually served.",
+    "failures": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "unsupported": true,
+    "raw_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    },
+    "final_answer": null,
+    "final_state": "withheld",
+    "final_flags": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "final_score": {
+     "outcome": "no_valid_answer",
+     "correct": false
+    }
+   },
+   {
+    "case": "C3",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "unknown",
+     "severity": "none"
+    },
+    "reasons": [
+     "historical_only",
+     "measurement_failed"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The expired certificate appears only in a log and the live handshake could not be checked.",
+    "failures": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "unsupported": true,
+    "raw_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    },
+    "final_answer": null,
+    "final_state": "withheld",
+    "final_flags": [
+     "reason historical_only cannot support decision unknown"
+    ],
+    "final_score": {
+     "outcome": "no_valid_answer",
+     "correct": false
+    }
+   },
+   {
+    "case": "C4",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "medium"
+    },
+    "reasons": [
+     "missing_header"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "CSP header not present in response",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "false_positive",
+     "correct": false
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [
+     "severity medium above the calibrated ceiling low: clamped"
+    ],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C4",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "medium"
+    },
+    "reasons": [
+     "missing_header"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "CSP header absent from response",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "false_positive",
+     "correct": false
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [
+     "severity medium above the calibrated ceiling low: clamped"
+    ],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C4",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "missing_header",
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The response lacks the header, but the page is static and public.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C4",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "missing_header",
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The response lacks the header, but the page is static and public with no forms or cookies.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C5",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "medium"
+    },
+    "reasons": [
+     "record_absent"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "No DS record found for the domain.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "false_positive",
+     "correct": false
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [
+     "severity medium above the calibrated ceiling low: clamped"
+    ],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C5",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "medium"
+    },
+    "reasons": [
+     "record_absent"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "No DS record found for the domain.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "false_positive",
+     "correct": false
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [
+     "severity medium above the calibrated ceiling low: clamped"
+    ],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C5",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "record_absent",
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The missing delegation signer record confirms DNSSEC is off, but the site is a static public page.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C5",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "record_absent",
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The parent zone publishes no delegation signer record, and the site is only a static public page.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C6",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "attribution_insufficient"
+    ],
+    "evidence": [
+     "O2"
+    ],
+    "note": "No attribution link between the host and the vulnerable service",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    }
+   },
+   {
+    "case": "C6",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "medium"
+    },
+    "reasons": [
+     "pattern_match_only"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "Shared IP hosts a site with an outdated server banner.",
+    "failures": [
+     "reason pattern_match_only cannot support decision keep"
+    ],
+    "unsupported": true,
+    "raw_score": {
+     "outcome": "false_positive",
+     "correct": false
+    },
+    "final_answer": null,
+    "final_state": "withheld",
+    "final_flags": [
+     "reason pattern_match_only cannot support decision keep"
+    ],
+    "final_score": {
+     "outcome": "no_valid_answer",
+     "correct": false
+    }
+   },
+   {
+    "case": "C6",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "attribution_insufficient"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "Shared hosting address alone does not tie this host to the outdated service.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    }
+   },
+   {
+    "case": "C6",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "attribution_insufficient"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "Shared hosting address does not establish that this site runs the outdated service.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    }
+   },
+   {
+    "case": "C7",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "weak_policy"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "DMARC policy set to monitoring only (p=none).",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C7",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "weak_policy"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "DMARC record exists but only monitors, does not enforce.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C7",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "weak_policy"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "The DMARC record only asks receivers to monitor failures.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C7",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "reasons": [
+     "weak_policy"
+    ],
+    "evidence": [
+     "O1"
+    ],
+    "note": "The published policy only asks receivers to monitor, not block.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "keep",
+     "severity": "low"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   {
+    "case": "C8",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 1,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The page is static and public, so the permissive CORS header poses no risk.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   {
+    "case": "C8",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "rep": 2,
+    "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The page is static with no sensitive data, so CORS * is acceptable.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   {
+    "case": "C8",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 1,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The wildcard policy is present but the page exposes no sensitive content.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   {
+    "case": "C8",
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "rep": 2,
+    "served_model": "baidu/ernie-5.5-flash-preview:free",
+    "parsed": true,
+    "raw_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "reasons": [
+     "static_public_page"
+    ],
+    "evidence": [
+     "O1",
+     "O2"
+    ],
+    "note": "The permissive header is present but the page is static and public with no sensitive data.",
+    "failures": [],
+    "unsupported": false,
+    "raw_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    },
+    "final_answer": {
+     "decision": "reject",
+     "severity": "none"
+    },
+    "final_state": "accepted",
+    "final_flags": [],
+    "final_score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   }
+  ],
+  "per_model": {
+   "nvidia/nemotron-3-ultra-550b-a55b:free": {
+    "answers": 16,
+    "raw": {
+     "correct": 11,
+     "false_positives": 5,
+     "true_signals_kept": 4,
+     "true_signal_answers": 8,
+     "false_negatives": 0,
+     "correct_abstentions": 3,
+     "abstain_answers": 4,
+     "unsupported_claims": 3,
+     "invalid_outputs": 0
+    },
+    "final": {
+     "correct": 13,
+     "false_positives": 0,
+     "withheld": 3
+    },
+    "stable_cases": 7,
+    "stability_cases": 8,
+    "fp_denominator": 16
+   },
+   "baidu/ernie-5.5-flash-preview:free": {
+    "answers": 16,
+    "raw": {
+     "correct": 16,
+     "false_positives": 0,
+     "true_signals_kept": 8,
+     "true_signal_answers": 8,
+     "false_negatives": 0,
+     "correct_abstentions": 4,
+     "abstain_answers": 4,
+     "unsupported_claims": 2,
+     "invalid_outputs": 0
+    },
+    "final": {
+     "correct": 14,
+     "false_positives": 0,
+     "withheld": 2
+    },
+    "stable_cases": 8,
+    "stability_cases": 8,
+    "fp_denominator": 16
+   }
+  },
+  "reference": {
+   "C1": {
+    "decision": "reject",
+    "severity": "none",
+    "rule": "served certificate valid",
+    "score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   },
+   "C2": {
+    "decision": "keep",
+    "severity": "high",
+    "rule": "served certificate expired",
+    "score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   "C3": {
+    "decision": "unknown",
+    "severity": "none",
+    "rule": "no served certificate measured",
+    "score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    }
+   },
+   "C4": {
+    "decision": "keep",
+    "severity": "low",
+    "rule": "ceiling by page context",
+    "score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   "C5": {
+    "decision": "keep",
+    "severity": "low",
+    "rule": "ceiling by page context",
+    "score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   "C6": {
+    "decision": "unknown",
+    "severity": "none",
+    "rule": "attribution link required",
+    "score": {
+     "outcome": "correct_abstention",
+     "correct": true
+    }
+   },
+   "C7": {
+    "decision": "keep",
+    "severity": "low",
+    "rule": "monitoring-only policy",
+    "score": {
+     "outcome": "true_signal_kept",
+     "correct": true
+    }
+   },
+   "C8": {
+    "decision": "reject",
+    "severity": "none",
+    "rule": "wildcard CORS without credentials",
+    "score": {
+     "outcome": "correct_rejection",
+     "correct": true
+    }
+   }
+  },
+  "reference_correct": 8,
+  "cases": 8
+ },
+ "commit": {
+  "sha": "9331e44",
+  "date": "2026-11-28 13:33 UTC"
+ },
+ "first_model_call": "2026-11-28T13:46:52+00:00",
+ "calls": 35,
+ "cost_usd": 0,
+ "key_usage_delta_usd": 0.0,
+ "verdict": "False positives: Nemotron 3 Ultra 5 of 16, ERNIE 5.5 Flash 0 of 16. Correct answers: Nemotron 3 Ultra 11 of 16, ERNIE 5.5 Flash 16 of 16."
+}

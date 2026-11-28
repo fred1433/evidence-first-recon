@@ -6,6 +6,7 @@ only against what a log says was once issued. Both go through the ScopeGuard.
 from __future__ import annotations
 
 import hashlib
+import time
 from datetime import datetime, timezone
 
 import httpx
@@ -58,11 +59,17 @@ def ct_observation(guard: ScopeGuard, http_port: int, apex: str, hosts) -> dict:
     url = f"https://crt.sh/?q={apex}&output=json"
     base = {"key": f"ct:log:{apex}", "kind": "ct.certificate_log", "host": apex, "observed_at": at, "source": "efr-probe",
             "upstream": "crt.sh", "request": f"GET https://crt.sh/?q={apex}&output=json"}
+    statuses = []
     try:
-        with httpx.Client(proxy=f"http://127.0.0.1:{http_port}", timeout=90, trust_env=False) as c:
-            r = c.get(url, headers={"User-Agent": "evidence-first-recon/0.1"})
+        for attempt in (1, 2):  # crt.sh often answers 502 under load; one retry, then report the failure
+            with httpx.Client(proxy=f"http://127.0.0.1:{http_port}", timeout=90, trust_env=False) as c:
+                r = c.get(url, headers={"User-Agent": "evidence-first-recon/0.1"})
+            statuses.append(str(r.status_code))
+            if r.status_code == 200:
+                break
+            time.sleep(15)
         if r.status_code != 200:
-            raise RuntimeError(f"HTTP {r.status_code}")
+            raise RuntimeError("HTTP " + ", ".join(statuses))
         rows = r.json()
     except Exception as exc:
         why = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__
