@@ -325,3 +325,10 @@ def test_header_reason_follows_what_the_rule_is_about():
     # and on a "missing header" rule, a present header cannot keep it
     items, _ = _one(_item(reasons=["header_present"], evidence=["O5"]))
     assert any("missing header" in f for f in items[0].failures)
+
+
+def test_run_without_key_stops_before_any_network(monkeypatch, capsys):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    with cli.NetworkOff():
+        assert cli.main(["run", "--frameworks", "zap", "--models", FREE2, "--out", "/nonexistent/x"]) == 3
+    assert "nothing was collected" in capsys.readouterr().err

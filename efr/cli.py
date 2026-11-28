@@ -19,7 +19,7 @@ from pathlib import Path
 
 from . import analyze, evaluate, packet, report
 from .frameworks import REGISTRY, Incompatible, check_combination
-from .models import DEFAULT_MODELS, ModelRefused, OpenRouter, check_model_id
+from .models import DEFAULT_MODELS, ModelRefused, ModelUnavailable, OpenRouter, check_model_id
 from .scope import ScopeViolation
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,7 +126,8 @@ def cmd_analyse(args) -> int:
         manifest["models"].append(args.model)
     manifest["calls"] = manifest.get("calls", 0) + client.calls
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
-    print(f"analysed packet {pk['sha256'][:12]} with {args.model}; collection not repeated")
+    sha = report.write(run_dir, report.build(run_dir))
+    print(f"analysed packet {pk['sha256'][:12]} with {args.model}; collection not repeated; report rebuilt {sha[:12]}")
     return 0
 
 
@@ -241,6 +242,9 @@ def main(argv=None) -> int:
     except ScopeViolation as exc:
         print(f"scope: {exc}", file=sys.stderr)
         return 2
+    except ModelUnavailable as exc:
+        print(f"model access: {exc}; nothing was collected or sent", file=sys.stderr)
+        return 3
     except packet.PacketTampered as exc:
         print(f"packet: {exc}", file=sys.stderr)
         return 4
