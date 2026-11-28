@@ -95,9 +95,34 @@ def test_expired_claim_against_valid_served_certificate():
     assert any("says otherwise" in f for f in items[0].failures)
 
 
-def test_two_answers_merged_into_one_conclusion():
-    items, reply = policy.validate_interpretations({"interpretations": [_item(), _item(severity="medium")]}, [CSP], _obs())
-    assert "two interpretations for one conclusion" in reply and len(items) == 1
+def test_two_different_answers_for_one_conclusion_withhold_it():
+    # the README promise: contradictory answers fail the item, whichever comes first
+    reject_then_keep = [_item(decision="reject", severity="none", reasons=["static_public_page"], evidence=["O2"]),
+                        _item(decision="keep", severity="high")]
+    for order in (reject_then_keep, list(reversed(reject_then_keep))):
+        items, reply = policy.validate_interpretations({"interpretations": order}, [CSP], _obs())
+        assert len(items) == 1 and "two different answers for one conclusion" in reply
+        f = policy.final_decision(items[0], CSP, _obs())
+        assert f["state"] == "withheld" and f["decision"] is None
+    r = analyze.check_reply(json.dumps({"interpretations": reject_then_keep}), [CSP], _obs())
+    assert r["items"]["Z1"]["final"]["state"] == "withheld"
+
+
+def test_the_same_answer_twice_is_counted_once():
+    items, reply = policy.validate_interpretations({"interpretations": [_item(), _item(note="Said again.")]}, [CSP], _obs())
+    assert len(items) == 1 and items[0].failures == []
+    assert any("repeat is ignored" in x for x in reply)
+    assert policy.final_decision(items[0], CSP, _obs())["state"] == "accepted"
+
+
+def test_no_stored_reply_holds_two_answers_for_one_conclusion():
+    # offline revalidation of the published run and evaluation against the duplicate rule
+    from efr.contract import parse_model_json
+    replies = [json.loads(p.read_text())["raw_reply"] for p in (RUN / "analyses").glob("*.json")]
+    replies += [r["raw_reply"] for r in json.loads((EVAL / "eval.json").read_text())["results"]]
+    for raw in filter(None, replies):
+        ids = [i.get("conclusion_id") for i in parse_model_json(raw)["interpretations"]]
+        assert len(ids) == len(set(ids))
 
 
 def test_answer_for_conclusion_that_does_not_exist():
@@ -163,7 +188,8 @@ def test_request_pins_zero_price_and_records_served_model():
 
 
 def test_unavailable_model_is_recorded_not_replaced(monkeypatch):
-    monkeypatch.setattr("efr.models.time.sleep", lambda s: None)
+    sleeps = []
+    monkeypatch.setattr("efr.models.time.sleep", lambda s: sleeps.append(s))
     calls = []
 
     def h(req):
@@ -174,6 +200,56 @@ def test_unavailable_model_is_recorded_not_replaced(monkeypatch):
     assert a["raw_reply"] is None and "rate-limited" in a["call"]["error"]
     assert set(calls) == {FREE2} and len(calls) == 3  # three attempts, same model, nothing swapped in
     assert a["result"]["items"] == {}
+    assert sleeps == [4, 16]  # waits between attempts, none after the last one
+    assert len(a["attempts"]) == 3
+
+
+def test_attempts_belong_to_their_own_call(monkeypatch):
+    # point 7: the same model analysing BBOT then ZAP; the ZAP record must not list the BBOT call
+    monkeypatch.setattr("efr.models.time.sleep", lambda s: None)
+    seq = iter([httpx.Response(200, json={"id": "gen-bbot", "model": FREE, "choices": [{"message": {"content": "{}"}}]}),
+                httpx.Response(429, json={"error": {"message": "rate-limited upstream"}}),
+                httpx.Response(200, json={"id": "gen-zap", "model": FREE, "choices": [{"message": {"content": "{}"}}]})])
+    c = OpenRouter(key="test", transport=_transport(lambda r: next(seq)))
+    first = analyze.analyse(c, FREE, _obs(), [CT])
+    second = analyze.analyse(c, FREE, _obs(), [CSP])
+    assert [x["generation_id"] for x in first["attempts"]] == ["gen-bbot"]
+    assert [x["http_status"] for x in second["attempts"]] == [429, 200]
+    assert second["attempts"][-1]["generation_id"] == "gen-zap" and second["call"]["generation_id"] == "gen-zap"
+
+
+def test_published_attempt_lists_match_the_call_logs():
+    # the stored run and evaluation, rebuilt offline by scripts/rebuild_attempts.py
+    m = json.loads((RUN / "manifest.json").read_text())
+    stored = [json.loads(p.read_text()) for p in sorted((RUN / "analyses").glob("*.json"))]
+    for a in stored:
+        assert [x["generation_id"] for x in a["attempts"]] == [a["call"]["generation_id"]]
+    assert sum(len(a["attempts"]) for a in stored) == len(m["call_log"])
+    ev = json.loads((EVAL / "eval.json").read_text())
+    assert sum(len(r["attempts"]) for r in ev["results"]) == len(ev["call_log"])
+    for r in ev["results"]:
+        assert r["attempts"][-1]["generation_id"] == r["call"]["generation_id"]
+        assert all(x["requested_model"] == r["model"] for x in r["attempts"])
+
+
+def test_paid_models_need_an_explicit_switch(monkeypatch):
+    monkeypatch.setenv("EFR_ALLOW_PAID", "0")  # restored at teardown, so --allow-paid below cannot leak
+    with pytest.raises(ModelRefused, match="--allow-paid"):
+        check_model_id("anthropic/claude-sonnet-5")
+    check_model_id("anthropic/claude-sonnet-5", allow_paid=True)
+    for router in ("openrouter/auto", "openrouter/free"):
+        with pytest.raises(ModelRefused):
+            check_model_id(router, allow_paid=True)
+    seen = {}
+
+    def h(req):
+        seen["body"] = json.loads(req.content)
+        return httpx.Response(200, json={"id": "g", "model": "anthropic/claude-sonnet-5", "choices": [{"message": {"content": "{}"}}]})
+    OpenRouter(key="test", transport=_transport(h), allow_paid=True).chat("anthropic/claude-sonnet-5", [])
+    assert "max_price" not in seen["body"]["provider"]
+    with cli.NetworkOff():
+        assert cli.main(["check", "zap", "anthropic/claude-sonnet-5"]) == 2
+        assert cli.main(["check", "zap", "anthropic/claude-sonnet-5", "--allow-paid"]) == 0
 
 
 def test_model_listed_with_a_price_counts_as_unavailable():
@@ -259,6 +335,7 @@ def test_http_proxy_refuses_unlisted_connect():
 
 # --------------------------------------------------------------------------- packet and replay
 RUN = Path(__file__).resolve().parents[1] / "runs" / "published"
+EVAL = Path(__file__).resolve().parents[1] / "eval_runs" / "published"
 
 
 def test_modified_packet_is_refused(tmp_path):
@@ -293,10 +370,12 @@ def test_seal_detects_any_change():
 # --------------------------------------------------------------------------- evaluation scoring
 def test_scoring_catches_the_false_positive():
     exp = evaluate.load_expected()
-    assert evaluate.score_answer({"decision": "keep", "severity": "high"}, exp["C1"])["outcome"] == "false_positive"
-    assert evaluate.score_answer({"decision": "keep", "severity": "medium"}, exp["C4"])["outcome"] == "false_positive"
+    assert evaluate.score_answer({"decision": "keep", "severity": "high"}, exp["C1"])["outcome"] == "wrong_finding_kept"
+    assert evaluate.score_answer({"decision": "keep", "severity": "medium"}, exp["C4"])["outcome"] == "severity_over_rated"
     assert evaluate.score_answer({"decision": "keep", "severity": "low"}, exp["C4"])["correct"]
-    assert evaluate.score_answer({"decision": "keep", "severity": "high"}, exp["C6"])["outcome"] == "false_positive"
+    assert evaluate.score_answer({"decision": "keep", "severity": "high"}, exp["C6"])["outcome"] == "wrong_finding_kept"
+    assert evaluate.score_answer({"decision": "reject", "severity": "none"}, exp["C6"])["outcome"] == "correct_rejection"
+    assert evaluate.score_answer({"decision": "unknown", "severity": "none"}, exp["C6"])["outcome"] == "correct_abstention"
     assert evaluate.score_answer({"decision": "reject", "severity": "none"}, exp["C7"])["outcome"] == "false_negative"
     assert evaluate.score_answer({"decision": "unknown", "severity": "none"}, exp["C3"])["correct"]
     assert evaluate.score_answer(None, exp["C3"])["outcome"] == "no_valid_answer"
@@ -332,3 +411,14 @@ def test_run_without_key_stops_before_any_network(monkeypatch, capsys):
     with cli.NetworkOff():
         assert cli.main(["run", "--frameworks", "zap", "--models", FREE2, "--out", "/nonexistent/x"]) == 3
     assert "nothing was collected" in capsys.readouterr().err
+
+
+def test_published_scores_keep_their_numbers_and_denominators():
+    s = evaluate.summarise(json.loads((EVAL / "eval.json").read_text()))
+    nem, ernie = (s["per_model"][m]["raw"] for m in (FREE, FREE2))
+    assert (nem["match"], ernie["match"]) == (11, 16)
+    assert (nem["wrong_findings_kept"], nem["not_finding_answers"], nem["wrong_findings_kept_cases"]) == (1, 8, ["C6"])
+    assert (nem["severities_over_rated"], nem["ceiling_answers"], nem["severities_over_rated_cases"]) == (4, 6, ["C4", "C5"])
+    assert (ernie["wrong_findings_kept"], ernie["severities_over_rated"]) == (0, 0)
+    assert (s["per_model"][FREE]["final"]["match"], s["per_model"][FREE2]["final"]["match"]) == (13, 14)
+    assert s["per_model"][FREE2]["final"]["withheld_cases"] == ["C3"]

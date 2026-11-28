@@ -305,7 +305,7 @@
       "ceiling": "low",
       "decision": "keep",
       "flags": [
-       "severity medium above the calibrated ceiling low: clamped"
+       "severity medium above the demo policy ceiling low: clamped"
       ],
       "severity": "low",
       "state": "accepted"
@@ -335,7 +335,7 @@
       "ceiling": "info",
       "decision": "keep",
       "flags": [
-       "severity medium above the calibrated ceiling info: clamped"
+       "severity medium above the demo policy ceiling info: clamped"
       ],
       "severity": "info",
       "state": "accepted"
@@ -925,7 +925,7 @@
  "declared": [
   {
    "framework": "strix",
-   "message": "Strix + nvidia/nemotron-3-ultra-550b-a55b:free: Strix is an autonomous agent that runs code, exploits and validates findings with proofs of concept; this prototype's network policy is passive. Refused before execution.",
+   "message": "Strix + nvidia/nemotron-3-ultra-550b-a55b:free: Strix is an autonomous agent that runs code, exploits and validates findings with proofs of concept; this prototype's execution policy allows passive discovery and non-invasive HTTP/TLS checks only. Refused before execution, by that policy.",
    "model_binding": "its own agent loop; takes STRIX_LLM, e.g. openrouter/<model>, through LiteLLM",
    "name": "Strix",
    "repo": "https://github.com/usestrix/strix",
@@ -933,7 +933,7 @@
   },
   {
    "framework": "cairn",
-   "message": "Cairn + nvidia/nemotron-3-ultra-550b-a55b:free: Cairn takes its model through a worker CLI (Claude Code, Codex or Pi) and that worker's endpoint settings, not through a model parameter, and its agents pursue a goal such as a shell. Whether a worker reaches a given OpenRouter model is not verified here, so the pairing is declared incompatible before execution instead of guessed.",
+   "message": "Cairn + nvidia/nemotron-3-ultra-550b-a55b:free: Cairn takes its model through a worker CLI (Claude Code, Codex or Pi) and that worker's endpoint settings, not through a model parameter, and its agents pursue a goal such as a shell. Whether a worker reaches a given OpenRouter model is not verified here, so the pairing is declared unverified and refused before execution instead of guessed.",
    "model_binding": "its model is chosen inside a worker CLI (Claude Code, Codex or Pi) configured in dispatch.yaml, not passed as a model id",
    "name": "Cairn",
    "repo": "https://github.com/oritera/Cairn",
@@ -23664,7 +23664,7 @@
   "MTA-STS and TLS-RPT records (their names are not on the scope list)",
   "ports other than 443 and 80 (no port scan)",
   "pages beyond the four fed URLs (no spider)",
-  "anything an exploit would show (no active check)"
+  "anything an active scan or exploit probe would show (none was run)"
  ],
  "observations": [
   {

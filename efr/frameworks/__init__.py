@@ -1,7 +1,7 @@
 """Framework registry and the compatibility check that runs before anything executes.
 
 Framework and model are independent because no framework here talks to a model: a
-framework produces an evidence packet, and any model reads that packet. A framework that
+framework produces an evidence packet, and a supported OpenRouter model reads that packet. A framework that
 embeds its own model loop (Strix, Cairn) cannot be split that way; the registry says so
 and the combination is refused before execution, never swapped for something else.
 """
@@ -43,7 +43,8 @@ REGISTRY = {
         "runs": False,
         "model_binding": "its own agent loop; takes STRIX_LLM, e.g. openrouter/<model>, through LiteLLM",
         "refusal": ("Strix is an autonomous agent that runs code, exploits and validates findings with "
-                    "proofs of concept; this prototype's network policy is passive. Refused before execution."),
+                    "proofs of concept; this prototype's execution policy allows passive discovery and non-invasive "
+                    "HTTP/TLS checks only. Refused before execution, by that policy."),
     },
     "cairn": {
         "name": "Cairn",
@@ -56,7 +57,7 @@ REGISTRY = {
         "refusal": ("Cairn takes its model through a worker CLI (Claude Code, Codex or Pi) and that worker's "
                     "endpoint settings, not through a model parameter, and its agents pursue a goal such as a shell. "
                     "Whether a worker reaches a given OpenRouter model is not verified here, so the pairing is "
-                    "declared incompatible before execution instead of guessed."),
+                    "declared unverified and refused before execution instead of guessed."),
     },
     "astr": {
         "name": "ASTR",

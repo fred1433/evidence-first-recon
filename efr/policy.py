@@ -4,7 +4,12 @@ Three separate products are kept for each reply:
   raw      : the model's text, untouched (stored by models.py)
   checked  : the parsed interpretations with the failures the code found
   final    : the decision after guardrails (withheld if unsupported, severity clamped to the
-             calibrated ceiling, never silently replaced)
+             demo policy ceiling, never silently replaced)
+
+The validator checks references and a defined set of rules (reason codes against the cited
+evidence, decision and severity shapes, one answer per conclusion). It is not a general guarantee
+that every sentence a model writes is true; free text is only kept when it carries no number,
+name or link, and is shown as the model's words.
 """
 from __future__ import annotations
 
@@ -33,7 +38,7 @@ TOPICS = {
     "ct_expired_certificate": {"label": "Expired certificate listed in CT", "static": "high", "dynamic": "high"},
     "shared_ip_neighbor": {"label": "Shares an IP with a flagged service", "static": "none", "dynamic": "none"},
 }
-UNCALIBRATED = {"label": "No calibration rule", "static": None, "dynamic": None}
+UNCALIBRATED = {"label": "No demo policy rule", "static": None, "dynamic": None}
 
 
 def topic(name: str) -> dict:
@@ -134,7 +139,7 @@ def validate_interpretations(payload: dict, conclusions: list[Conclusion],
     if not isinstance(items, list):
         return [], ["reply has no interpretations list"]
     by_id = {c.id: c for c in conclusions}
-    seen: set[str] = set()
+    seen: dict[str, tuple[Interpretation, tuple]] = {}
     out: list[Interpretation] = []
     for raw in items:
         if not isinstance(raw, dict):
@@ -154,10 +159,17 @@ def validate_interpretations(payload: dict, conclusions: list[Conclusion],
         if cid not in by_id:
             reply_failures.append("interpretation of a conclusion that does not exist")
             continue
+        shape = (it.decision, it.severity, tuple(sorted(it.reasons)), tuple(sorted(it.evidence)))
         if cid in seen:
-            reply_failures.append("two interpretations for one conclusion")
+            first, first_shape = seen[cid]
+            if shape == first_shape:
+                reply_failures.append("the same answer given twice for one conclusion; the repeat is ignored")
+            else:
+                reply_failures.append("two different answers for one conclusion")
+                if "two different answers for one conclusion" not in first.failures:
+                    first.failures.append("two different answers for one conclusion")
             continue
-        seen.add(cid)
+        seen[cid] = (it, shape)
         c = by_id[cid]
         if it.decision not in DECISIONS:
             f.append("decision not in the allowed set")
@@ -212,14 +224,14 @@ def final_decision(it: Interpretation | None, c: Conclusion, observations: dict[
     flags = []
     sev = it.severity
     if it.decision == "keep" and ceil is not None and sev_rank(sev) > sev_rank(ceil):
-        flags.append(f"severity {sev} above the calibrated ceiling {ceil}: clamped")
+        flags.append(f"severity {sev} above the demo policy ceiling {ceil}: clamped")
         sev = ceil
     if floor and it.decision != "keep":
         flags.append("true signal not kept")
     elif floor and it.decision == "keep" and sev_rank(sev) < sev_rank(floor):
         flags.append(f"severity {sev} below the floor {floor}")
     if ceil is None:
-        flags.append("no calibration rule for this topic")
+        flags.append("no demo policy rule for this topic")
     return {"state": "accepted", "decision": it.decision, "severity": sev if it.decision == "keep" else "none",
             "flags": flags, "ceiling": ceil}
 

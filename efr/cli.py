@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import socket
 import sys
 import tomllib
@@ -156,6 +157,8 @@ def cmd_eval(args) -> int:
         return 0 if same else 1
     for m in args.models:
         check_model_id(m)
+    if args.reps < 1:
+        raise SystemExit("--reps must be at least 1")
     client = OpenRouter()
     availability = client.available(args.models)
     models = [m for m in args.models if availability[m]["available"]]
@@ -181,11 +184,14 @@ def cmd_eval(args) -> int:
 def _print_eval(s: dict) -> None:
     for m, v in s["per_model"].items():
         r = v["raw"]
-        print(f"{m}\n  correct {r['correct']}/{v['answers']}  false positives {r['false_positives']}/{v['fp_denominator']}  "
+        print(f"{m}\n  decision and severity match {r['match']}/{v['answers']}  "
+              f"wrong finding kept {r['wrong_findings_kept']}/{r['not_finding_answers']}  "
+              f"severity over-rated on a real finding {r['severities_over_rated']}/{r['ceiling_answers']}\n  "
               f"true signals kept {r['true_signals_kept']}/{r['true_signal_answers']}  false negatives {r['false_negatives']}/{r['true_signal_answers']}  "
-              f"correct abstentions {r['correct_abstentions']}/{r['abstain_answers']}\n  unsupported claims {r['unsupported_claims']}/{v['answers']}  "
-              f"invalid outputs {r['invalid_outputs']}/{v['answers']}  stable {v['stable_cases']}/{v['stability_cases']} cases  "
-              f"after guardrails: correct {v['final']['correct']}/{v['answers']}, false positives {v['final']['false_positives']}, withheld {v['final']['withheld']}")
+              f"unsettled claims not kept {r['unsettled_not_kept']}/{r['abstain_answers']}\n  unsupported claims {r['unsupported_claims']}/{v['answers']}  "
+              f"invalid outputs {r['invalid_outputs']}/{v['answers']}  stable {v['stable_cases']}/{v['stability_cases']} cases\n  "
+              f"after guardrails: match {v['final']['match']}/{v['answers']}, wrong finding kept {v['final']['wrong_findings_kept']}, "
+              f"over-rated {v['final']['severities_over_rated']}, withheld {v['final']['withheld']}")
     print(f"rule reference (no model): {s['reference_correct']}/{s['cases']} cases")
 
 
@@ -231,7 +237,12 @@ def main(argv=None) -> int:
     c = sub.add_parser("check", help="would this combination run?")
     c.add_argument("framework")
     c.add_argument("model")
+    for sp in (r, a, e, c):
+        sp.add_argument("--allow-paid", action="store_true",
+                        help="lift this demo's cost lock (':free' ids only, max price 0) for any OpenRouter model id")
     args = p.parse_args(argv)
+    if getattr(args, "allow_paid", False):
+        os.environ["EFR_ALLOW_PAID"] = "1"
     handlers = {"run": cmd_run, "analyse": cmd_analyse, "replay": cmd_replay, "eval": cmd_eval,
                 "frameworks": cmd_frameworks, "check": cmd_check}
     try:

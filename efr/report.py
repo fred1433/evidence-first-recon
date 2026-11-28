@@ -21,7 +21,7 @@ NOT_TESTED = [
     "MTA-STS and TLS-RPT records (their names are not on the scope list)",
     "ports other than 443 and 80 (no port scan)",
     "pages beyond the four fed URLs (no spider)",
-    "anything an exploit would show (no active check)",
+    "anything an active scan or exploit probe would show (none was run)",
 ]
 
 

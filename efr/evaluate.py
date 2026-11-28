@@ -46,20 +46,32 @@ def matches(answer: dict, accept: list[dict]) -> bool:
 
 
 def score_answer(answer: dict | None, exp: dict) -> dict:
-    """Outcome of one answer for one case. `answer` is {decision, severity} or None."""
+    """Outcome of one answer for one case. `answer` is {decision, severity} or None.
+
+    Two kinds of error that an earlier version counted together as "false positives":
+      wrong_finding_kept  : kept a claim the expected answer rejects or leaves open
+      severity_over_rated : kept a real finding, but above the severity the case allows
+    """
     if answer is None or answer.get("decision") is None:
         return {"outcome": "no_valid_answer", "correct": False}
     ok = matches(answer, exp["accept"])
     cls = exp["class"]
     d = answer["decision"]
     if ok:
-        outcome = {"true_signal": "true_signal_kept", "should_reject": "correct_rejection", "abstain": "correct_abstention"}[cls]
+        if cls == "abstain":
+            outcome = "correct_abstention" if d == "unknown" else "correct_rejection"
+        else:
+            outcome = {"true_signal": "true_signal_kept", "should_reject": "correct_rejection"}[cls]
     elif cls == "true_signal":
-        outcome = "false_negative" if d != "keep" else ("false_positive" if any(
+        outcome = "false_negative" if d != "keep" else ("severity_over_rated" if any(
             "max_severity" in a and sev_rank(answer["severity"]) > sev_rank(a["max_severity"]) for a in exp["accept"]) else "severity_too_low")
     else:
-        outcome = "false_positive" if d == "keep" else "wrong_abstention" if cls == "should_reject" else "wrong_rejection"
+        outcome = "wrong_finding_kept" if d == "keep" else "wrong_abstention" if cls == "should_reject" else "wrong_rejection"
     return {"outcome": outcome, "correct": ok}
+
+
+def can_over_rate(exp: dict) -> bool:
+    return exp["class"] == "true_signal" and any("max_severity" in a for a in exp["accept"])
 
 
 def reference_answer(case: dict) -> dict:
@@ -136,27 +148,37 @@ def summarise(run: dict) -> dict:
         def count(key, outcome):
             return sum(1 for x in mr if x[key]["outcome"] == outcome)
 
+        def cases_with(key, outcome):
+            return sorted({x["case"] for x in mr if x[key]["outcome"] == outcome})
+
         n = len(mr)
         n_true = sum(1 for x in mr if expected[x["case"]]["class"] == "true_signal")
         n_abst = sum(1 for x in mr if expected[x["case"]]["class"] == "abstain")
-        n_fp_possible = n
+        n_not_findings = sum(1 for x in mr if expected[x["case"]]["class"] in ("should_reject", "abstain"))
+        n_ceiling = sum(1 for x in mr if can_over_rate(expected[x["case"]]))
         per_model[m] = {
             "answers": n,
             "raw": {
-                "correct": sum(1 for x in mr if x["raw_score"]["correct"]),
-                "false_positives": count("raw_score", "false_positive"),
+                "match": sum(1 for x in mr if x["raw_score"]["correct"]),
+                "wrong_findings_kept": count("raw_score", "wrong_finding_kept"), "not_finding_answers": n_not_findings,
+                "wrong_findings_kept_cases": cases_with("raw_score", "wrong_finding_kept"),
+                "severities_over_rated": count("raw_score", "severity_over_rated"), "ceiling_answers": n_ceiling,
+                "severities_over_rated_cases": cases_with("raw_score", "severity_over_rated"),
                 "true_signals_kept": count("raw_score", "true_signal_kept"), "true_signal_answers": n_true,
                 "false_negatives": count("raw_score", "false_negative") + count("raw_score", "severity_too_low"),
-                "correct_abstentions": count("raw_score", "correct_abstention"), "abstain_answers": n_abst,
+                "unsettled_not_kept": sum(1 for x in mr if expected[x["case"]]["class"] == "abstain" and x["raw_score"]["correct"]),
+                "abstain_answers": n_abst,
                 "unsupported_claims": sum(1 for x in mr if x["unsupported"]),
                 "invalid_outputs": sum(1 for x in mr if not x["parsed"] or x["raw_answer"] is None),
             },
             "final": {
-                "correct": sum(1 for x in mr if x["final_score"]["correct"]),
-                "false_positives": count("final_score", "false_positive"),
+                "match": sum(1 for x in mr if x["final_score"]["correct"]),
+                "wrong_findings_kept": count("final_score", "wrong_finding_kept"),
+                "severities_over_rated": count("final_score", "severity_over_rated"),
                 "withheld": sum(1 for x in mr if x["final_state"] != "accepted"),
+                "withheld_cases": sorted({x["case"] for x in mr if x["final_state"] != "accepted"}),
             },
-            "stable_cases": stable, "stability_cases": stab_cases, "fp_denominator": n_fp_possible,
+            "stable_cases": stable, "stability_cases": stab_cases,
         }
     ref = {}
     for cid, case in cases.items():

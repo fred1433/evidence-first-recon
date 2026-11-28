@@ -43,41 +43,6 @@
    "requested_model": "baidu/ernie-5.5-flash-preview:free",
    "served_model": "baidu/ernie-5.5-flash-preview:free",
    "provider": "Baidu",
-   "generation_id": "gen-1795873694-Uoe5ig32hNu3tb0VICUz",
-   "http_status": 200,
-   "attempt": 1,
-   "started_at": "2026-11-28T13:48:14+00:00",
-   "seconds": 8.0,
-   "usage": {
-    "prompt_tokens": 5466,
-    "completion_tokens": 1536,
-    "total_tokens": 7002,
-    "cost": 0,
-    "is_byok": false,
-    "prompt_tokens_details": {
-     "cached_tokens": 0,
-     "cache_write_tokens": 0,
-     "audio_tokens": 0,
-     "video_tokens": 0
-    },
-    "cost_details": {
-     "upstream_inference_cost": 0,
-     "upstream_inference_prompt_cost": 0,
-     "upstream_inference_completions_cost": 0
-    },
-    "completion_tokens_details": {
-     "reasoning_tokens": 1351,
-     "image_tokens": 0,
-     "audio_tokens": 0
-    }
-   },
-   "cost_usd": 0,
-   "error": null
-  },
-  {
-   "requested_model": "baidu/ernie-5.5-flash-preview:free",
-   "served_model": "baidu/ernie-5.5-flash-preview:free",
-   "provider": "Baidu",
    "generation_id": "gen-1795873752-tajQ4Lrv059BY4MHyRxJ",
    "http_status": 200,
    "attempt": 1,

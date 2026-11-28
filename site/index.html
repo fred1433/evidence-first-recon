@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Evidence-First Recon</title>
-<meta name="description" content="A recorded passive assessment of theaipipe.com: two frameworks, two OpenRouter models, one sealed evidence packet, and a test that catches a model's false positive.">
+<meta name="description" content="A recorded external assessment of theaipipe.com, by passive discovery and non-invasive HTTP/TLS checks: two frameworks, two OpenRouter models, one sealed evidence packet, and a false-positive test with answers fixed in advance.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,15 +20,18 @@
     <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" fill="#15233B" rx="6"/><path d="M8 10 L8 20 Q8 24 12 24 L24 24" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
     <span>The AI Pipe</span>
   </a>
-  <p class="recorded" id="recorded">Recorded run</p>
+  <div class="mast-right">
+    <p class="recorded" id="recorded">Recorded run</p>
+    <a class="code-link" href="https://github.com/fred1433/evidence-first-recon">Code on GitHub<span aria-hidden="true"> &#8599;</span></a>
+  </div>
 </header>
 
 <main>
 <section class="register" id="comparator" aria-labelledby="h-compare">
   <div class="docket">
     <div class="docket-text">
-      <h1 id="h-compare">Change the model. Keep the evidence.</h1>
-      <p class="lede" id="lede">One passive collection on a domain we own, sealed into an evidence packet. Two security frameworks drew conclusions from it; two free OpenRouter models read exactly the same packet. The code, not the model, decides what counts as observed.</p>
+      <h1 id="h-compare"><span>Change the model.</span> <span>Keep the evidence.</span></h1>
+      <p class="lede" id="lede">Passive discovery and non-invasive HTTP/TLS checks on a domain we own, collected once and sealed. Two frameworks drew conclusions from that packet; two free OpenRouter models read the same packet, and code checks every observation they cite.</p>
       <dl class="facts" id="facts"></dl>
     </div>
     <figure class="seal" id="seal" aria-label="Evidence packet digest"></figure>
@@ -62,8 +65,8 @@
 
 <section class="trial" id="false-positive" aria-labelledby="h-fp">
   <div class="section-head">
-    <h2 id="h-fp">The test that catches a false positive</h2>
-    <p id="fp-lede">Eight fixed cases, written with their expected answers before either model ran, scored twice per model. The models never see the expected answers.</p>
+    <h2 id="h-fp">The false-positive test</h2>
+    <p id="fp-lede">Eight fixed cases, written with their expected answers before the first evaluation call, answered twice by each model. The models never see the expected answers. Tabs marked "models differ" are where the two models answered differently.</p>
   </div>
   <div class="cases" role="tablist" aria-label="Test cases" id="case-tabs"></div>
   <div class="case" id="case"></div>
@@ -73,7 +76,7 @@
 <section class="sources" id="frameworks" aria-labelledby="h-fw">
   <div class="section-head">
     <h2 id="h-fw">Frameworks, and how to reproduce it</h2>
-    <p>Two open-source frameworks run in this version. Two more were read and declared incompatible before execution; one name could not be matched to a repository.</p>
+    <p>Two open-source frameworks run in this version. Two more were read, not run: Strix is refused by this prototype's execution policy, and whether Cairn's workers reach a given OpenRouter model is not verified here. One name could not be matched to a repository.</p>
   </div>
   <div class="fw-grid" id="fw-run"></div>
   <div class="fw-declared" id="fw-declared"></div>

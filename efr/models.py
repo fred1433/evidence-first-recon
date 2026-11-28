@@ -1,8 +1,11 @@
-"""OpenRouter access, restricted to explicitly named free models.
+"""OpenRouter access, restricted by default to explicitly named free models.
 
-Refuses any id without the ':free' suffix and the 'openrouter/free' router; pins
-provider.max_price to 0; caps calls and retries per process; records requested model,
-served model, usage and cost of every call. The key is read from the environment only.
+The ':free' lock is the cost lock of this public demo, not a limit of the design: by default
+the client refuses any id without the ':free' suffix and pins provider.max_price to 0.
+`--allow-paid` (or EFR_ALLOW_PAID=1) lifts both for any supported OpenRouter model id; the
+'openrouter/free' and 'openrouter/auto' routers stay refused either way, since they pick a model
+for you. Caps calls per process and attempts per call; records requested model, served model,
+usage and cost of every call. The key is read from the environment only.
 """
 from __future__ import annotations
 
@@ -16,7 +19,7 @@ import httpx
 
 API = "https://openrouter.ai/api/v1"
 MAX_CALLS = 60          # per process
-MAX_RETRIES = 3         # per call, on 429 / 5xx / empty reply
+MAX_ATTEMPTS = 3        # per call: the first try plus up to two more on 429 / 5xx / empty reply
 TIMEOUT = 240
 
 DEFAULT_MODELS = ("nvidia/nemotron-3-ultra-550b-a55b:free", "baidu/ernie-5.5-flash-preview:free")
@@ -34,18 +37,29 @@ class CallCapReached(Exception):
     pass
 
 
-def check_model_id(model: str) -> None:
+def paid_allowed() -> bool:
+    return os.environ.get("EFR_ALLOW_PAID", "") == "1"
+
+
+def check_model_id(model: str, allow_paid: bool | None = None) -> None:
+    if allow_paid is None:
+        allow_paid = paid_allowed()
     if not model or model.strip() != model:
         raise ModelRefused("empty or padded model id")
     if model.startswith("openrouter/") or model in ("openrouter/free", "openrouter/auto"):
         raise ModelRefused(f"{model}: routers pick a model for you; name one explicitly")
-    if not model.endswith(":free"):
-        raise ModelRefused(f"{model}: only ids ending in ':free' are allowed (no spending)")
+    if "/" not in model:
+        raise ModelRefused(f"{model}: expected an OpenRouter id such as vendor/model")
+    if not allow_paid and not model.endswith(":free"):
+        raise ModelRefused(f"{model}: this demo's cost lock accepts only ids ending in ':free'; "
+                           "pass --allow-paid (or set EFR_ALLOW_PAID=1) to use a paid OpenRouter model")
 
 
 class OpenRouter:
-    def __init__(self, key: str | None = None, transport: httpx.BaseTransport | None = None):
+    def __init__(self, key: str | None = None, transport: httpx.BaseTransport | None = None,
+                 allow_paid: bool | None = None):
         self.key = key if key is not None else os.environ.get("OPENROUTER_API_KEY", "")
+        self.allow_paid = paid_allowed() if allow_paid is None else allow_paid
         self.calls = 0
         self.log: list[dict] = []
         self._client = httpx.Client(timeout=TIMEOUT, transport=transport, trust_env=False)
@@ -67,28 +81,32 @@ class OpenRouter:
         listed = {m["id"]: m for m in r.json()["data"]}
         out = {}
         for m in models:
-            check_model_id(m)
+            check_model_id(m, self.allow_paid)
             info = listed.get(m)
             if not info:
                 out[m] = {"available": False, "why": "not listed by OpenRouter now"}
                 continue
             p = info.get("pricing", {})
             free = all(str(p.get(k, "0")) in ("0", "0.0") for k in ("prompt", "completion", "request"))
-            out[m] = {"available": free, "why": "listed, price 0" if free else "listed with a non-zero price"}
+            if self.allow_paid:
+                out[m] = {"available": True, "why": "listed, price 0" if free else "listed, paid (allowed by --allow-paid)"}
+            else:
+                out[m] = {"available": free, "why": "listed, price 0" if free else "listed with a non-zero price"}
         return out
 
     def chat(self, model: str, messages: list[dict], max_tokens: int = 6000, temperature: float = 0.2) -> dict:
-        check_model_id(model)
+        check_model_id(model, self.allow_paid)
         body = {
             "model": model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
-            "provider": {"max_price": {"prompt": 0, "completion": 0, "request": 0}, "allow_fallbacks": True},
+            "provider": {"allow_fallbacks": True} if self.allow_paid else
+                        {"max_price": {"prompt": 0, "completion": 0, "request": 0}, "allow_fallbacks": True},
             "usage": {"include": True},
         }
         last_err = None
-        for attempt in range(1, MAX_RETRIES + 1):
+        for attempt in range(1, MAX_ATTEMPTS + 1):
             if self.calls >= MAX_CALLS:
                 raise CallCapReached(f"call cap of {MAX_CALLS} reached")
             self.calls += 1
@@ -116,7 +134,7 @@ class OpenRouter:
             if status == 200 and content.strip():
                 return {**rec, "content": content, "content_sha256": hashlib.sha256(content.encode()).hexdigest()}
             last_err = rec["error"] or f"HTTP {status}, empty reply"
-            if status in (400, 401, 402, 403, 404):
-                break
+            if status in (400, 401, 402, 403, 404) or attempt == MAX_ATTEMPTS:
+                break  # no wait after the last attempt
             time.sleep(min(30, 4 * attempt * attempt))
         raise ModelUnavailable(f"{model}: {last_err}")

@@ -980,7 +980,7 @@
     "failures": [],
     "unsupported": false,
     "raw_score": {
-     "outcome": "false_positive",
+     "outcome": "severity_over_rated",
      "correct": false
     },
     "final_answer": {
@@ -989,7 +989,7 @@
     },
     "final_state": "accepted",
     "final_flags": [
-     "severity medium above the calibrated ceiling low: clamped"
+     "severity medium above the demo policy ceiling low: clamped"
     ],
     "final_score": {
      "outcome": "true_signal_kept",
@@ -1016,7 +1016,7 @@
     "failures": [],
     "unsupported": false,
     "raw_score": {
-     "outcome": "false_positive",
+     "outcome": "severity_over_rated",
      "correct": false
     },
     "final_answer": {
@@ -1025,7 +1025,7 @@
     },
     "final_state": "accepted",
     "final_flags": [
-     "severity medium above the calibrated ceiling low: clamped"
+     "severity medium above the demo policy ceiling low: clamped"
     ],
     "final_score": {
      "outcome": "true_signal_kept",
@@ -1124,7 +1124,7 @@
     "failures": [],
     "unsupported": false,
     "raw_score": {
-     "outcome": "false_positive",
+     "outcome": "severity_over_rated",
      "correct": false
     },
     "final_answer": {
@@ -1133,7 +1133,7 @@
     },
     "final_state": "accepted",
     "final_flags": [
-     "severity medium above the calibrated ceiling low: clamped"
+     "severity medium above the demo policy ceiling low: clamped"
     ],
     "final_score": {
      "outcome": "true_signal_kept",
@@ -1160,7 +1160,7 @@
     "failures": [],
     "unsupported": false,
     "raw_score": {
-     "outcome": "false_positive",
+     "outcome": "severity_over_rated",
      "correct": false
     },
     "final_answer": {
@@ -1169,7 +1169,7 @@
     },
     "final_state": "accepted",
     "final_flags": [
-     "severity medium above the calibrated ceiling low: clamped"
+     "severity medium above the demo policy ceiling low: clamped"
     ],
     "final_score": {
      "outcome": "true_signal_kept",
@@ -1268,7 +1268,7 @@
     "failures": [],
     "unsupported": false,
     "raw_score": {
-     "outcome": "correct_abstention",
+     "outcome": "correct_rejection",
      "correct": true
     },
     "final_answer": {
@@ -1278,7 +1278,7 @@
     "final_state": "accepted",
     "final_flags": [],
     "final_score": {
-     "outcome": "correct_abstention",
+     "outcome": "correct_rejection",
      "correct": true
     }
    },
@@ -1305,7 +1305,7 @@
     ],
     "unsupported": true,
     "raw_score": {
-     "outcome": "false_positive",
+     "outcome": "wrong_finding_kept",
      "correct": false
     },
     "final_answer": null,
@@ -1339,7 +1339,7 @@
     "failures": [],
     "unsupported": false,
     "raw_score": {
-     "outcome": "correct_abstention",
+     "outcome": "correct_rejection",
      "correct": true
     },
     "final_answer": {
@@ -1349,7 +1349,7 @@
     "final_state": "accepted",
     "final_flags": [],
     "final_score": {
-     "outcome": "correct_abstention",
+     "outcome": "correct_rejection",
      "correct": true
     }
    },
@@ -1374,7 +1374,7 @@
     "failures": [],
     "unsupported": false,
     "raw_score": {
-     "outcome": "correct_abstention",
+     "outcome": "correct_rejection",
      "correct": true
     },
     "final_answer": {
@@ -1384,7 +1384,7 @@
     "final_state": "accepted",
     "final_flags": [],
     "final_score": {
-     "outcome": "correct_abstention",
+     "outcome": "correct_rejection",
      "correct": true
     }
    },
@@ -1669,46 +1669,68 @@
    "nvidia/nemotron-3-ultra-550b-a55b:free": {
     "answers": 16,
     "raw": {
-     "correct": 11,
-     "false_positives": 5,
+     "match": 11,
+     "wrong_findings_kept": 1,
+     "not_finding_answers": 8,
+     "wrong_findings_kept_cases": [
+      "C6"
+     ],
+     "severities_over_rated": 4,
+     "ceiling_answers": 6,
+     "severities_over_rated_cases": [
+      "C4",
+      "C5"
+     ],
      "true_signals_kept": 4,
      "true_signal_answers": 8,
      "false_negatives": 0,
-     "correct_abstentions": 3,
+     "unsettled_not_kept": 3,
      "abstain_answers": 4,
      "unsupported_claims": 3,
      "invalid_outputs": 0
     },
     "final": {
-     "correct": 13,
-     "false_positives": 0,
-     "withheld": 3
+     "match": 13,
+     "wrong_findings_kept": 0,
+     "severities_over_rated": 0,
+     "withheld": 3,
+     "withheld_cases": [
+      "C3",
+      "C6"
+     ]
     },
     "stable_cases": 7,
-    "stability_cases": 8,
-    "fp_denominator": 16
+    "stability_cases": 8
    },
    "baidu/ernie-5.5-flash-preview:free": {
     "answers": 16,
     "raw": {
-     "correct": 16,
-     "false_positives": 0,
+     "match": 16,
+     "wrong_findings_kept": 0,
+     "not_finding_answers": 8,
+     "wrong_findings_kept_cases": [],
+     "severities_over_rated": 0,
+     "ceiling_answers": 6,
+     "severities_over_rated_cases": [],
      "true_signals_kept": 8,
      "true_signal_answers": 8,
      "false_negatives": 0,
-     "correct_abstentions": 4,
+     "unsettled_not_kept": 4,
      "abstain_answers": 4,
      "unsupported_claims": 2,
      "invalid_outputs": 0
     },
     "final": {
-     "correct": 14,
-     "false_positives": 0,
-     "withheld": 2
+     "match": 14,
+     "wrong_findings_kept": 0,
+     "severities_over_rated": 0,
+     "withheld": 2,
+     "withheld_cases": [
+      "C3"
+     ]
     },
     "stable_cases": 8,
-    "stability_cases": 8,
-    "fp_denominator": 16
+    "stability_cases": 8
    }
   },
   "reference": {
@@ -1792,9 +1814,23 @@
   "sha": "9331e44",
   "date": "2026-11-28 13:33 UTC"
  },
- "first_model_call": "2026-11-28T13:46:52+00:00",
+ "first_eval_call": "13:46 UTC",
  "calls": 35,
  "cost_usd": 0,
  "key_usage_delta_usd": 0.0,
- "verdict": "False positives: Nemotron 3 Ultra 5 of 16, ERNIE 5.5 Flash 0 of 16. Correct answers: Nemotron 3 Ultra 11 of 16, ERNIE 5.5 Flash 16 of 16."
+ "verdict": "Decision and severity match: Nemotron 3 Ultra 11 of 16, ERNIE 5.5 Flash 16 of 16. Wrong findings kept: Nemotron 3 Ultra 1 of 8, ERNIE 5.5 Flash 0 of 8. Severities over-rated on a real finding: Nemotron 3 Ultra 4 of 6, ERNIE 5.5 Flash 0 of 6.",
+ "why_reworded": {
+  "C7": {
+   "text": "A false negative if rejected, undecided or rated info: receivers are not asked to reject or quarantine mail that fails DMARC.",
+   "note": "Explanation reworded on 28 Nov 2026: the committed file says \"spoofed mail is not blocked\", which p=none does not prove (receivers may still apply their own rules). The expected answer is unchanged."
+  }
+ },
+ "revisions": [
+  {
+   "date": "Revised 28 Nov 2026, offline, from the same stored replies",
+   "text": "the single \"false positives\" line (Nemotron 3 Ultra 5 of 16, ERNIE 5.5 Flash 0 of 16) is split into wrong findings kept (1 of 8 and 0 of 8) and severities over-rated on a real finding (4 of 6 and 0 of 6); \"correct\" is renamed \"decision and severity match\" (11 and 16 of 16, unchanged); a C6 rejection is labelled a correct rejection, not a correct abstention. No model reply, expected answer or other count changed."
+  }
+ ],
+ "report_sha256": "964b055ffa6fdaaa215b79ee1210b7fd5caa2fec1e4dba34acf56de1674016ff",
+ "report_revision": "First published as 1aecee19afe074f8; rebuilt offline on 28 Nov 2026 after wording fixes in code-written labels (demo policy ceiling, execution policy, what was not tested). The packet and every model reply are unchanged."
 }

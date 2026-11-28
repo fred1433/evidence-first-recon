@@ -121,7 +121,7 @@ def collect(out_dir: Path, hosts: tuple) -> dict:
         "extract": (f"crt.sh answered BBOT with HTTP {', '.join(crt_status) or 'nothing'}; no names received" if crt_failed else
                     f"crt.sh answered BBOT with HTTP {', '.join(crt_status)}.\n"
                     f"BBOT then asked to resolve {tried} distinct names under {apex} ({lookups} DNS lookups).\n"
-                    f"ScopeGuard refused every one: none was sent. Names withheld: they are client work."),
+                    f"ScopeGuard refused every one: none was sent. Names withheld."),
         "fields": {"names_bbot_tried_to_resolve": None if crt_failed else tried, "lookups_refused": lookups,
                    "crt_http_statuses": crt_status},
         "sha256": hashlib.sha256(f"{tried}:{lookups}".encode()).hexdigest(),

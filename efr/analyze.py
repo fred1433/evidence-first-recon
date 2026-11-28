@@ -93,10 +93,11 @@ def analyse(client, model: str, observations, conclusions) -> dict:
     from .models import ModelUnavailable, CallCapReached
 
     messages = build_messages(observations, conclusions)
+    start = len(client.log)  # this call's attempts are the log entries added from here on
     try:
         call = client.chat(model, messages)
         content = call.pop("content")
     except (ModelUnavailable, CallCapReached) as exc:
         call, content = {"requested_model": model, "error": str(exc)}, None
-    return {"call": call, "attempts": [a for a in client.log if a["requested_model"] == model][-3:],
+    return {"call": call, "attempts": client.log[start:],
             "raw_reply": content, "result": check_reply(content, conclusions, observations)}

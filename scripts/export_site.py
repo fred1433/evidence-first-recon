@@ -28,19 +28,45 @@ first_call = min(c["started_at"] for c in raw["call_log"])
 
 pm = summary["per_model"]
 labels = {m: report.MODEL_LABELS.get(m, m) for m in pm}
-fps = {labels[m]: v["raw"]["false_positives"] for m, v in pm.items()}
-cor = {labels[m]: v["raw"]["correct"] for m, v in pm.items()}
 n = next(iter(pm.values()))["answers"] if pm else 0
-names = list(fps)
-if len(names) == 2:
-    a, b = names
-    fp_line = (f"False positives: a tie, {fps[a]} of {n} each." if fps[a] == fps[b] else
-               f"False positives: {a} {fps[a]} of {n}, {b} {fps[b]} of {n}.")
-    cor_line = (f"Correct answers: a tie, {cor[a]} of {n} each." if cor[a] == cor[b] else
-                f"Correct answers: {a} {cor[a]} of {n}, {b} {cor[b]} of {n}.")
-    verdict = f"{fp_line} {cor_line}"
+
+
+def compare(title, key, denom_key=None):
+    vals = {labels[m]: (v["raw"][key], v["raw"][denom_key] if denom_key else n) for m, v in pm.items()}
+    (a, (va, da)), (b, (vb, db)) = list(vals.items())
+    if va == vb:
+        return f"{title}: a tie, {va} of {da} each."
+    return f"{title}: {a} {va} of {da}, {b} {vb} of {db}."
+
+
+if len(pm) == 2:
+    verdict = " ".join([compare("Decision and severity match", "match"),
+                        compare("Wrong findings kept", "wrong_findings_kept", "not_finding_answers"),
+                        compare("Severities over-rated on a real finding", "severities_over_rated", "ceiling_answers")])
 else:
     verdict = "Only one model answered; no comparison is drawn."
+
+# Shown next to the expected answer. expected.json itself is not edited: it is the file committed
+# before the first evaluation call, and the expected decisions and severities are unchanged.
+WHY_REWORDED = {
+    "C7": {"text": "A false negative if rejected, undecided or rated info: receivers are not asked to reject or "
+                   "quarantine mail that fails DMARC.",
+           "note": "Explanation reworded on 28 Nov 2026: the committed file says \"spoofed mail is not blocked\", "
+                   "which p=none does not prove (receivers may still apply their own rules). The expected answer is unchanged."},
+}
+REVISIONS = [
+    {"date": "Revised 28 Nov 2026, offline, from the same stored replies",
+     "text": "the single \"false positives\" line (Nemotron 3 Ultra 5 of 16, ERNIE 5.5 Flash 0 of 16) is split into "
+             "wrong findings kept (1 of 8 and 0 of 8) and severities over-rated on a real finding (4 of 6 and 0 of 6); "
+             "\"correct\" is renamed \"decision and severity match\" (11 and 16 of 16, unchanged); a C6 rejection is "
+             "labelled a correct rejection, not a correct abstention. No model reply, expected answer or other count changed."},
+]
+report_sha = (run / "report.sha256").read_text().strip()
+FIRST_REPORT = "1aecee19afe074f8"
+report_revision = ("" if report_sha.startswith(FIRST_REPORT) else
+                   f"First published as {FIRST_REPORT}; rebuilt offline on 28 Nov 2026 after wording fixes in "
+                   "code-written labels (demo policy ceiling, execution policy, what was not tested). "
+                   "The packet and every model reply are unchanged.")
 
 data = {
     "cases": evaluate.load_cases(),
@@ -49,9 +75,13 @@ data = {
     "commit": {"sha": commit[0] if commit else "",
                "date": (datetime.fromisoformat(commit[1]).astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
                         if len(commit) > 1 else "")},
-    "first_model_call": first_call,
+    "first_eval_call": datetime.fromisoformat(first_call).astimezone(timezone.utc).strftime("%H:%M UTC"),
     "calls": raw["calls"], "cost_usd": raw["cost_usd"], "key_usage_delta_usd": raw["key_usage_delta_usd"],
     "verdict": verdict,
+    "why_reworded": WHY_REWORDED,
+    "revisions": REVISIONS,
+    "report_sha256": report_sha,
+    "report_revision": report_revision,
 }
 (out / "eval.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 print("site/data written:", verdict)

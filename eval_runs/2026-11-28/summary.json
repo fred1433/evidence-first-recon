@@ -452,7 +452,7 @@
    "failures": [],
    "unsupported": false,
    "raw_score": {
-    "outcome": "false_positive",
+    "outcome": "severity_over_rated",
     "correct": false
    },
    "final_answer": {
@@ -461,7 +461,7 @@
    },
    "final_state": "accepted",
    "final_flags": [
-    "severity medium above the calibrated ceiling low: clamped"
+    "severity medium above the demo policy ceiling low: clamped"
    ],
    "final_score": {
     "outcome": "true_signal_kept",
@@ -488,7 +488,7 @@
    "failures": [],
    "unsupported": false,
    "raw_score": {
-    "outcome": "false_positive",
+    "outcome": "severity_over_rated",
     "correct": false
    },
    "final_answer": {
@@ -497,7 +497,7 @@
    },
    "final_state": "accepted",
    "final_flags": [
-    "severity medium above the calibrated ceiling low: clamped"
+    "severity medium above the demo policy ceiling low: clamped"
    ],
    "final_score": {
     "outcome": "true_signal_kept",
@@ -596,7 +596,7 @@
    "failures": [],
    "unsupported": false,
    "raw_score": {
-    "outcome": "false_positive",
+    "outcome": "severity_over_rated",
     "correct": false
    },
    "final_answer": {
@@ -605,7 +605,7 @@
    },
    "final_state": "accepted",
    "final_flags": [
-    "severity medium above the calibrated ceiling low: clamped"
+    "severity medium above the demo policy ceiling low: clamped"
    ],
    "final_score": {
     "outcome": "true_signal_kept",
@@ -632,7 +632,7 @@
    "failures": [],
    "unsupported": false,
    "raw_score": {
-    "outcome": "false_positive",
+    "outcome": "severity_over_rated",
     "correct": false
    },
    "final_answer": {
@@ -641,7 +641,7 @@
    },
    "final_state": "accepted",
    "final_flags": [
-    "severity medium above the calibrated ceiling low: clamped"
+    "severity medium above the demo policy ceiling low: clamped"
    ],
    "final_score": {
     "outcome": "true_signal_kept",
@@ -740,7 +740,7 @@
    "failures": [],
    "unsupported": false,
    "raw_score": {
-    "outcome": "correct_abstention",
+    "outcome": "correct_rejection",
     "correct": true
    },
    "final_answer": {
@@ -750,7 +750,7 @@
    "final_state": "accepted",
    "final_flags": [],
    "final_score": {
-    "outcome": "correct_abstention",
+    "outcome": "correct_rejection",
     "correct": true
    }
   },
@@ -777,7 +777,7 @@
    ],
    "unsupported": true,
    "raw_score": {
-    "outcome": "false_positive",
+    "outcome": "wrong_finding_kept",
     "correct": false
    },
    "final_answer": null,
@@ -811,7 +811,7 @@
    "failures": [],
    "unsupported": false,
    "raw_score": {
-    "outcome": "correct_abstention",
+    "outcome": "correct_rejection",
     "correct": true
    },
    "final_answer": {
@@ -821,7 +821,7 @@
    "final_state": "accepted",
    "final_flags": [],
    "final_score": {
-    "outcome": "correct_abstention",
+    "outcome": "correct_rejection",
     "correct": true
    }
   },
@@ -846,7 +846,7 @@
    "failures": [],
    "unsupported": false,
    "raw_score": {
-    "outcome": "correct_abstention",
+    "outcome": "correct_rejection",
     "correct": true
    },
    "final_answer": {
@@ -856,7 +856,7 @@
    "final_state": "accepted",
    "final_flags": [],
    "final_score": {
-    "outcome": "correct_abstention",
+    "outcome": "correct_rejection",
     "correct": true
    }
   },
@@ -1141,46 +1141,68 @@
   "nvidia/nemotron-3-ultra-550b-a55b:free": {
    "answers": 16,
    "raw": {
-    "correct": 11,
-    "false_positives": 5,
+    "match": 11,
+    "wrong_findings_kept": 1,
+    "not_finding_answers": 8,
+    "wrong_findings_kept_cases": [
+     "C6"
+    ],
+    "severities_over_rated": 4,
+    "ceiling_answers": 6,
+    "severities_over_rated_cases": [
+     "C4",
+     "C5"
+    ],
     "true_signals_kept": 4,
     "true_signal_answers": 8,
     "false_negatives": 0,
-    "correct_abstentions": 3,
+    "unsettled_not_kept": 3,
     "abstain_answers": 4,
     "unsupported_claims": 3,
     "invalid_outputs": 0
    },
    "final": {
-    "correct": 13,
-    "false_positives": 0,
-    "withheld": 3
+    "match": 13,
+    "wrong_findings_kept": 0,
+    "severities_over_rated": 0,
+    "withheld": 3,
+    "withheld_cases": [
+     "C3",
+     "C6"
+    ]
    },
    "stable_cases": 7,
-   "stability_cases": 8,
-   "fp_denominator": 16
+   "stability_cases": 8
   },
   "baidu/ernie-5.5-flash-preview:free": {
    "answers": 16,
    "raw": {
-    "correct": 16,
-    "false_positives": 0,
+    "match": 16,
+    "wrong_findings_kept": 0,
+    "not_finding_answers": 8,
+    "wrong_findings_kept_cases": [],
+    "severities_over_rated": 0,
+    "ceiling_answers": 6,
+    "severities_over_rated_cases": [],
     "true_signals_kept": 8,
     "true_signal_answers": 8,
     "false_negatives": 0,
-    "correct_abstentions": 4,
+    "unsettled_not_kept": 4,
     "abstain_answers": 4,
     "unsupported_claims": 2,
     "invalid_outputs": 0
    },
    "final": {
-    "correct": 14,
-    "false_positives": 0,
-    "withheld": 2
+    "match": 14,
+    "wrong_findings_kept": 0,
+    "severities_over_rated": 0,
+    "withheld": 2,
+    "withheld_cases": [
+     "C3"
+    ]
    },
    "stable_cases": 8,
-   "stability_cases": 8,
-   "fp_denominator": 16
+   "stability_cases": 8
   }
  },
  "reference": {
