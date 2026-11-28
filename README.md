@@ -46,7 +46,7 @@ in `:free`, at a maximum price of 0. `--allow-paid` on `run`, `analyse`, `eval` 
   cited observation ids, uncertainty, and an optional sentence. `efr/policy.py` checks every reply: an id
   that is not in the packet, a claim with no evidence, a reason the cited evidence does not support (for
   example "served certificate valid" while citing only the CT log), a reason code not admitted for the
-  decision, two different answers for one conclusion (whichever comes first), a severity on a rejected
+  decision, two different answers for one conclusion, a severity on a rejected
   item: each one fails the item, which is then withheld from the report. The same answer given twice is
   counted once. Words on the page are written by code from the reason codes; the model's own sentence is
   shown as such, and is withheld if it contains a number, a host name, a link, a CVE id or a proper name.
@@ -129,7 +129,7 @@ run of 13:41, below, had already called the models on the recorded domain, not o
 | decision and severity match (of 16) | 11 | 16 |
 | wrong finding kept (of 8, cases C1, C3, C6, C8) | 1 (the shared-IP claim, C6, kept once) | 0 |
 | severity over-rated on a real finding (of 6, cases C4, C5, C7) | 4 (missing CSP and missing DNSSEC on a static site rated medium, twice each) | 0 |
-| true signals kept (of 8) | 4 | 8 |
+| true signals kept at a fitting severity (of 8) | 4 | 8 |
 | false negatives (of 8) | 0 | 0 |
 | unsettled claims not kept (of 4, cases C3, C6) | 3 | 4 |
 | answers the validator withholds (of 16) | 3 | 2 |

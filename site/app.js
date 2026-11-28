@@ -152,7 +152,7 @@
     const ceil = c.ceiling ? `ceiling for this page: ${c.ceiling}` : "no demo policy rule";
     const allHosts = c.hosts.length === R.run.hosts.length;
     const d = divergence(c.framework, c);
-    return `<span class="claim-id">${esc(c.id)}</span>${d ? `<span class="differ">${d === 2 ? "Models disagree" : "Models differ on severity"}</span>` : ""}
+    return `<span class="claim-id">${esc(c.id)}</span>${d ? `<span class="differ">${d === 2 ? "Models disagree" : "Models differ"}</span>` : ""}
       <span class="claim-name">${esc(c.rule_name)}</span>
       <span class="claim-meta">${FW[c.framework] || ""} says ${esc(c.framework_severity)}, ${esc(ceil)}.${allHosts ? "" : ` On ${esc(c.hosts.join(", "))} only.`}</span>
       ${selected ? `<p class="raw">${esc(c.raw)}</p>` : ""}`;
@@ -389,7 +389,7 @@
       ${line("Severity over-rated on a real finding", "kept a real issue above the ceiling the case allows (C4, C5, C7)", (v) => nd(v.raw.severities_over_rated, v.raw.ceiling_answers) + onCases(v.raw.severities_over_rated_cases))}
       ${line("True signals kept", "real issues kept at a fitting severity", (v) => nd(v.raw.true_signals_kept, v.raw.true_signal_answers))}
       ${line("False negatives", "real issues dropped or rated too low", (v) => nd(v.raw.false_negatives, v.raw.true_signal_answers))}
-      ${line("Unsettled claims not kept", "answered cannot tell, or rejected, where the evidence cannot settle the claim (C3, C6)", (v) => nd(v.raw.unsettled_not_kept, v.raw.abstain_answers))}
+      ${line("Unsettled claims not kept", "answered cannot tell on C3, or rejected on C6, where the evidence cannot settle the claim", (v) => nd(v.raw.unsettled_not_kept, v.raw.abstain_answers))}
       ${line("Answers the validator withholds", "cited a missing id, or gave a reason code the decision or the cited evidence does not admit", (v) => nd(v.raw.unsupported_claims, v.answers))}
       ${line("Invalid outputs", "no answer the code could parse", (v) => nd(v.raw.invalid_outputs, v.answers))}
       ${line("Stable across the two runs", "same decision and severity both times", (v) => nd(v.stable_cases, v.stability_cases))}
@@ -418,7 +418,6 @@
       <p class="score-note"><b>Why the guardrails move the score (${swings}).</b> Clamping an over-rated severity to the ceiling turns it into a match; withholding an answer turns it into a miss. ${esc(notes.join(" "))}</p>
       <p class="score-note"><b>C6 tests attribution.</b> It asks whether a model treats a shared IP address as a link to this host when nothing cited ties the two. Keeping it is scored as a wrong finding against an answer fixed in advance; it is not a proven misattribution.</p>
       <p class="score-note">Rule reference without any model: ${E.summary.reference_correct} of ${E.summary.cases} cases. Its rules were written alongside the expected answers, so it shows which cases need no model at all, not a contest. ${esc(E.verdict)}</p>
-      ${(E.revisions || []).map((r) => `<p class="score-note revision"><b>${esc(r.date)}:</b> ${esc(r.text)}</p>`).join("")}
     </div>`;
   }
 
@@ -437,13 +436,12 @@
     $("#fw-run").innerHTML = card("bbot") + card("zap");
     $("#fw-declared").innerHTML = R.declared.map((d) => `<div class="declared-row"><div><h4>${esc(d.name)}</h4>${d.repo ? `<a href="${esc(d.repo)}">${esc(d.repo.replace("https://", ""))}</a><span class="na">${esc(d.version)}</span>` : `<span class="na">repository not identified</span>`}</div>
       <div><p><b>Model:</b> ${esc(d.model_binding)}</p><div class="msg">$ efr check ${esc(d.framework)} ${esc(R.models.requested[0])}\nrefused: ${esc(d.message)}</div></div></div>`).join("");
-    const rev = E.report_revision;
     $("#repro").innerHTML = `<div><h3>Reproduce this report, offline</h3><p>Rebuilds the report from the stored packet and model replies with the network switched off, and compares digests.</p>
       <pre>git clone https://github.com/fred1433/evidence-first-recon
 cd evidence-first-recon && ./setup.sh
 .venv/bin/efr replay runs/published
 .venv/bin/efr eval --replay eval_runs/published</pre>
-      <p class="digest">Report digest ${esc((E.report_sha256 || "").slice(0, 16))}, packet ${esc(R.packet_sha256.slice(0, 16))}.${rev ? ` ${esc(rev)}` : ""}</p></div>
+      <p class="digest">Report digest ${esc((E.report_sha256 || "").slice(0, 16))}, packet ${esc(R.packet_sha256.slice(0, 16))}.</p></div>
       <div><h3>Run it on your own domain</h3><ul>
         <li>Put your apex and exact hosts in <b>scope.toml</b>; nothing else can be touched.</li>
         <li>Set OPENROUTER_API_KEY. This public demo has a cost lock: only model ids ending in :free, at a maximum price of 0. <b>--allow-paid</b> lifts it for any supported OpenRouter model id (efr/models.py).</li>
